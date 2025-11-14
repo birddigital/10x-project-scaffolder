@@ -1,0 +1,229 @@
+{
+  "version": "1.0.0",
+  "database": {
+    "web": {
+      "nextjs": {
+        "name": "Next.js Full-Stack App",
+        "description": "Production-ready Next.js with TypeScript, Tailwind, Authentication",
+        "tags": ["react", "typescript", "fullstack", "production"],
+        "complexity": "advanced",
+        "dependencies": ["node", "npm"],
+        "files": {
+          "package.json": {
+            "name": "{{projectName}}",
+            "version": "1.0.0",
+            "private": true,
+            "scripts": {
+              "dev": "next dev",
+              "build": "next build",
+              "start": "next start",
+              "lint": "next lint",
+              "type-check": "tsc --noEmit"
+            },
+            "dependencies": {
+              "next": "^14.0.0",
+              "react": "^18.0.0",
+              "react-dom": "^18.0.0",
+              "@next/font": "14.0.0",
+              "@types/node": "^20.0.0",
+              "@types/react": "^18.0.0",
+              "@types/react-dom": "^18.0.0",
+              "typescript": "^5.0.0",
+              "tailwindcss": "^3.3.0",
+              "autoprefixer": "^10.4.0",
+              "postcss": "^8.4.0",
+              "clsx": "^2.0.0"
+            },
+            "devDependencies": {
+              "eslint": "^8.0.0",
+              "eslint-config-next": "^14.0.0"
+            }
+          },
+          "next.config.js": "const nextConfig = { experimental: { appDir: true } };\nmodule.exports = nextConfig;",
+          "tailwind.config.js": "/** @type {import('tailwindcss').Config} */\nmodule.exports = { content: ['./pages/**/*.{js,ts,jsx,tsx,mdx}', './components/**/*.{js,ts,jsx,tsx,mdx}', './app/**/*.{js,ts,jsx,tsx,mdx}'], theme: { extend: { colors: { border: 'hsl(var(--border))', input: 'hsl(var(--input))', ring: 'hsl(var(--ring))', background: 'hsl(var(--background))', foreground: 'hsl(var(--foreground))', primary: { DEFAULT: 'hsl(var(--primary))', foreground: 'hsl(var(--primary-foreground))' }, secondary: { DEFAULT: 'hsl(var(--secondary))', foreground: 'hsl(var(--secondary-foreground))' }, destructive: { DEFAULT: 'hsl(var(--destructive))', foreground: 'hsl(var(--destructive-foreground))' }, muted: { DEFAULT: 'hsl(var(--muted))', foreground: 'hsl(var(--muted-foreground))' }, accent: { DEFAULT: 'hsl(var(--accent))', foreground: 'hsl(var(--accent-foreground))' }, popover: { DEFAULT: 'hsl(var(--popover))', foreground: 'hsl(var(--popover-foreground))' }, card: { DEFAULT: 'hsl(var(--card))', foreground: 'hsl(var(--card-foreground))' } }, borderRadius: { lg: 'var(--radius)', md: 'calc(var(--radius) - 2px)', sm: 'calc(var(--radius) - 4px)' } } }, plugins: [require('tailwindcss-animate')], }",
+          "app/layout.tsx": "import type { Metadata } from 'next'\nimport { Inter } from 'next/font/google'\nimport './globals.css'\n\nconst inter = Inter({ subsets: ['latin'] })\n\nexport const metadata: Metadata = { title: '{{projectName}}', description: '{{description}}' }\n\nexport default function RootLayout({ children }: { children: React.ReactNode }) { return (\n<html lang=\"en\">\n<body className={inter.className}>{children}</body>\n</html>\n) }",
+          "app/page.tsx": "export default function Home() { return (\n<main className=\"flex min-h-screen flex-col items-center justify-between p-24\">\n<div className=\"z-10 w-full max-w-5xl items-center justify-between font-mono text-sm lg:flex\">\n<h1 className=\"text-4xl font-bold\">Welcome to {{projectName}}</h1>\n</div>\n</main>\n) }",
+          "app/globals.css": "@tailwind base;\n@tailwind components;\n@tailwind utilities;\n@layer base { :root { --background: 0 0% 100%; --foreground: 222.2 84% 4.9%; --card: 0 0% 100%; --card-foreground: 222.2 84% 4.9%; --popover: 0 0% 100%; --popover-foreground: 222.2 84% 4.9%; --primary: 222.2 47.4% 11.2%; --primary-foreground: 210 40% 98%; --secondary: 210 40% 96%; --secondary-foreground: 222.2 84% 4.9%; --muted: 210 40% 96%; --muted-foreground: 215.4 16.3% 46.9%; --accent: 210 40% 96%; --accent-foreground: 222.2 84% 4.9%; --destructive: 0 84.2% 60.2%; --destructive-foreground: 210 40% 98%; --border: 214.3 31.8% 91.4%; --input: 214.3 31.8% 91.4%; --ring: 222.2 84% 4.9%; --radius: 0.5rem; } .dark { --background: 222.2 84% 4.9%; --foreground: 210 40% 98%; --card: 222.2 84% 4.9%; --card-foreground: 210 40% 98%; --popover: 222.2 84% 4.9%; --popover-foreground: 210 40% 98%; --primary: 210 40% 98%; --primary-foreground: 222.2 47.4% 11.2%; --secondary: 217.2 32.6% 17.5%; --secondary-foreground: 210 40% 98%; --muted: 217.2 32.6% 17.5%; --muted-foreground: 215 20.2% 65.1%; --accent: 217.2 32.6% 17.5%; --accent-foreground: 210 40% 98%; --destructive: 0 62.8% 30.6%; --destructive-foreground: 210 40% 98%; --border: 217.2 32.6% 17.5%; --input: 217.2 32.6% 17.5%; --ring: 212.7 26.8% 83.9%; } } @layer base { * { @apply border-border; } body { @apply bg-background text-foreground; } }",
+          ".eslintrc.json": "{ \"extends\": [\"next/core-web-vitals\"] }",
+          "tsconfig.json": "{ \"compilerOptions\": { \"target\": \"es5\", \"lib\": [\"dom\", \"dom.iterable\", \"es6\"], \"allowJs\": true, \"skipLibCheck\": true, \"strict\": true, \"forceConsistentCasingInFileNames\": true, \"noEmit\": true, \"esModuleInterop\": true, \"module\": \"esnext\", \"moduleResolution\": \"node\", \"resolveJsonModule\": true, \"isolatedModules\": true, \"jsx\": \"preserve\", \"incremental\": true, \"plugins\": [ { \"name\": \"next\" } ], \"paths\": { \"@/*\": [\"./*\"] } }, \"include\": [\"next-env.d.ts\", \"**/*.ts\", \"**/*.tsx\", \".next/types/**/*.ts\"], \"exclude\": [\"node_modules\"] }"
+        },
+        "directories": ["app", "components", "lib", "public"],
+        "post_install": ["npm install", "git add .", "git commit -m \"Initial commit with Next.js scaffold\""],
+        "github_config": {
+          "has_pages": true,
+          "has_wiki": false,
+          "auto_init": false,
+          "default_branch": "main"
+        }
+      },
+      "react": {
+        "name": "React SPA with Vite",
+        "description": "Modern React SPA with Vite, TypeScript, and Tailwind",
+        "tags": ["react", "vite", "typescript", "spa"],
+        "complexity": "intermediate",
+        "dependencies": ["node", "npm"],
+        "files": {
+          "package.json": {
+            "name": "{{projectName}}",
+            "private": true,
+            "version": "0.0.0",
+            "type": "module",
+            "scripts": { "dev": "vite", "build": "tsc && vite build", "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0", "preview": "vite preview" },
+            "dependencies": { "react": "^18.2.0", "react-dom": "^18.2.0" },
+            "devDependencies": { "@types/react": "^18.2.43", "@types/react-dom": "^18.2.17", "@typescript-eslint/eslint-plugin": "^6.14.0", "@typescript-eslint/parser": "^6.14.0", "@vitejs/plugin-react": "^4.2.1", "autoprefixer": "^10.4.16", "eslint": "^8.55.0", "eslint-plugin-react-hooks": "^4.6.0", "eslint-plugin-react-refresh": "^0.4.5", "postcss": "^8.4.32", "tailwindcss": "^3.3.6", "typescript": "^5.2.2", "vite": "^5.0.8" }
+          },
+          "vite.config.ts": "import { defineConfig } from 'vite'\nimport react from '@vitejs/plugin-react'\nexport default defineConfig({ plugins: [react()], server: { port: 3000 } })",
+          "tsconfig.json": "{ \"compilerOptions\": { \"target\": \"ES2020\", \"useDefineForClassFields\": true, \"lib\": [\"ES2020\", \"DOM\", \"DOM.Iterable\"], \"module\": \"ESNext\", \"skipLibCheck\": true, \"moduleResolution\": \"bundler\", \"allowImportingTsExtensions\": true, \"resolveJsonModule\": true, \"isolatedModules\": true, \"noEmit\": true, \"jsx\": \"react-jsx\", \"strict\": true, \"noUnusedLocals\": true, \"noUnusedParameters\": true, \"noFallthroughCasesInSwitch\": true }, \"include\": [\"src\"], \"references\": [{ \"path\": \"./tsconfig.node.json\"}] }",
+          "src/App.tsx": "import { useState } from 'react'\nimport './App.css'\n\nfunction App() { const [count, setCount] = useState(0)\nreturn (\n<div className=\"min-h-screen bg-gray-100\">\n<div className=\"container mx-auto p-8\">\n<h1 className=\"text-4xl font-bold mb-8\">{{projectName}}</h1>\n<div className=\"bg-white rounded-lg shadow-md p-6\">\n<button onClick={() => setCount((count) => count + 1)} className=\"bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded\">\ncount is {count}\n</button>\n<p className=\"mt-4 text-gray-600\">Edit src/App.tsx and save to test HMR</p>\n</div>\n</div>\n</div>\n) }",
+          "src/index.css": "@tailwind base;\n@tailwind components;\n@tailwind utilities;",
+          "index.html": "<!doctype html><html lang=\"en\"><head><meta charset=\"UTF-8\" /><link rel=\"icon\" type=\"image/svg+xml\" href=\"/vite.svg\" /><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" /><title>{{projectName}}</title></head><body><div id=\"root\"></div><script type=\"module\" src=\"/src/main.tsx\"></script></body></html>"
+        },
+        "directories": ["src", "public"],
+        "post_install": ["npm install", "git add .", "git commit -m \"Initial commit with React Vite scaffold\""]
+      }
+    },
+    "api": {
+      "express": {
+        "name": "Express.js REST API",
+        "description": "Production-ready Express API with TypeScript, authentication, and testing",
+        "tags": ["nodejs", "express", "api", "typescript"],
+        "complexity": "intermediate",
+        "dependencies": ["node", "npm"],
+        "files": {
+          "package.json": {
+            "name": "{{projectName}}",
+            "version": "1.0.0",
+            "description": "{{description}}",
+            "main": "dist/server.js",
+            "scripts": { "build": "tsc", "start": "node dist/server.js", "dev": "nodemon src/server.ts", "test": "jest", "test:watch": "jest --watch" },
+            "dependencies": { "express": "^4.18.2", "cors": "^2.8.5", "helmet": "^7.1.0", "dotenv": "^16.3.1", "bcryptjs": "^2.4.3", "jsonwebtoken": "^9.0.2" },
+            "devDependencies": { "@types/express": "^4.17.21", "@types/cors": "^2.8.17", "@types/bcryptjs": "^2.4.6", "@types/jsonwebtoken": "^9.0.5", "@types/node": "^20.10.0", "typescript": "^5.3.0", "nodemon": "^3.0.2", "ts-node": "^10.9.1", "jest": "^29.7.0", "@types/jest": "^29.5.8" }
+          },
+          "tsconfig.json": "{ \"compilerOptions\": { \"target\": \"ES2020\", \"module\": \"commonjs\", \"lib\": [\"ES2020\"], \"outDir\": \"./dist\", \"rootDir\": \"./src\", \"strict\": true, \"esModuleInterop\": true, \"skipLibCheck\": true, \"forceConsistentCasingInFileNames\": true }, \"include\": [\"src/**/*\"], \"exclude\": [\"node_modules\", \"dist\"] }",
+          "src/server.ts": "import express from 'express';\nimport cors from 'cors';\nimport helmet from 'helmet';\nimport dotenv from 'dotenv';\n\ndotenv.config();\n\nconst app = express();\nconst PORT = process.env.PORT || 3000;\n\napp.use(helmet());\napp.use(cors());\napp.use(express.json());\n\napp.get('/api/health', (req, res) => { res.json({ status: 'OK', timestamp: new Date().toISOString() }); });\n\napp.listen(PORT, () => { console.log(\`🚀 Server running on port \${PORT}\`); });",
+          ".env.example": "PORT=3000\nNODE_ENV=development\nJWT_SECRET=your-super-secret-jwt-key\nDATABASE_URL=mongodb://localhost:27017/{{projectName}}"
+        },
+        "directories": ["src/routes", "src/middleware", "src/controllers", "src/models", "src/utils", "tests"],
+        "post_install": ["npm install", "git add .", "git commit -m \"Initial commit with Express API scaffold\""]
+      },
+      "fastapi": {
+        "name": "FastAPI Python Service",
+        "description": "High-performance Python API with FastAPI, SQLAlchemy, and authentication",
+        "tags": ["python", "fastapi", "api", "sqlalchemy"],
+        "complexity": "advanced",
+        "dependencies": ["python", "pip"],
+        "files": {
+          "requirements.txt": "fastapi==0.104.1\nuvicorn[standard]==0.24.0\nsqlalchemy==2.0.23\nalembic==1.13.0\npydantic==2.5.0\npython-jose[cryptography]==3.3.0\npasslib[bcrypt]==1.7.4\npython-multipart==0.0.6\ndecouple==0.0.0\npytest==7.4.3\npytest-asyncio==0.21.1\nhttpx==0.25.2",
+          "main.py": "from fastapi import FastAPI\nfrom fastapi.middleware.cors import CORSMiddleware\nfrom contextlib import asynccontextmanager\nimport uvicorn\n\n@asynccontextmanager\nasync def lifespan(app: FastAPI): startup(); yield; shutdown()\n\napp = FastAPI(title='{{projectName}}', description='{{description}}', lifespan=lifespan)\n\napp.add_middleware(CORSMiddleware, allow_origins=['*'], allow_credentials=True, allow_methods=['*'], allow_headers=['*'])\n\n@app.get('/') async def root(): return {'message': '{{projectName}} API', 'status': 'running'}\n\n@app.get('/health') async def health(): return {'status': 'healthy', 'service': '{{projectName}}'}\n\nif __name__ == '__main__': uvicorn.run(app, host='0.0.0.0', port=8000)\n\ndef startup(): print('🚀 Starting {{projectName}} API...')\ndef shutdown(): print('🛑 Shutting down {{projectName}} API...')",
+          "pyproject.toml": "[build-system]\nrequires = ['setuptools>=61.0', 'wheel']\nbuild-backend = 'setuptools.build_meta'\n\n[project]\nname = '{{projectName}}'\nversion = '1.0.0'\ndescription = '{{description}}'\ndependencies = [\n    'fastapi>=0.104.1',\n    'uvicorn[standard]>=0.24.0',\n    'sqlalchemy>=2.0.23',\n    'pydantic>=2.5.0'\n]"
+        },
+        "directories": ["app", "app/api", "app/core", "app/models", "app/schemas", "app/services", "tests"],
+        "post_install": ["pip install -r requirements.txt", "git add .", "git commit -m \"Initial commit with FastAPI scaffold\""]
+      }
+    },
+    "mobile": {
+      "react-native": {
+        "name": "React Native App",
+        "description": "Cross-platform mobile app with React Native, TypeScript, and navigation",
+        "tags": ["mobile", "react-native", "typescript", "cross-platform"],
+        "complexity": "advanced",
+        "dependencies": ["node", "npm", "react-native-cli"],
+        "files": {
+          "package.json": {
+            "name": "{{projectName}}",
+            "version": "1.0.0",
+            "private": true,
+            "scripts": { "android": "react-native run-android", "ios": "react-native run-ios", "lint": "eslint . --ext .js,.jsx,.ts,.tsx", "start": "react-native start", "test": "jest" },
+            "dependencies": { "react": "18.2.0", "react-native": "0.72.6", "@react-navigation/native": "^6.1.9", "@react-navigation/stack": "^6.3.20", "react-native-screens": "^3.27.0", "react-native-safe-area-context": "^4.7.4", "react-native-gesture-handler": "^2.13.4" },
+            "devDependencies": { "@babel/core": "^7.20.0", "@babel/preset-env": "^7.20.0", "@babel/runtime": "^7.20.0", "@react-native/eslint-config": "^0.72.2", "@react-native/metro-config": "^0.72.11", "@tsconfig/react-native": "^3.0.0", "@types/react": "^18.0.24", "@types/react-test-renderer": "^18.0.0", "babel-jest": "^29.2.1", "eslint": "^8.19.0", "jest": "^29.2.1", "metro-react-native-babel-preset": "0.76.8", "prettier": "^2.4.1", "react-test-renderer": "18.2.0", "typescript": "4.8.4" }
+          },
+          "App.tsx": "import React from 'react';\nimport { NavigationContainer } from '@react-navigation/native';\nimport { createStackNavigator } from '@react-navigation/stack';\nimport HomeScreen from './src/screens/HomeScreen';\n\nconst Stack = createStackNavigator();\n\nexport default function App() {\n  return (\n    <NavigationContainer>\n      <Stack.Navigator>\n        <Stack.Screen name=\"Home\" component={HomeScreen} options={{ title: '{{projectName}}' }} />\n      </Stack.Navigator>\n    </NavigationContainer>\n  );\n}"
+        },
+        "directories": ["src/screens", "src/components", "src/navigation", "src/services", "src/types", "android", "ios"],
+        "post_install": ["npm install", "npx react-native link", "git add .", "git commit -m \"Initial commit with React Native scaffold\""]
+      }
+    },
+    "ml": {
+      "python-ml": {
+        "name": "Python ML Project",
+        "description": "Machine learning project with scikit-learn, pandas, and experiment tracking",
+        "tags": ["python", "machine-learning", "scikit-learn", "data-science"],
+        "complexity": "advanced",
+        "dependencies": ["python", "pip"],
+        "files": {
+          "requirements.txt": "scikit-learn==1.3.2\npandas==2.1.4\nnumpy==1.25.2\nmatplotlib==3.8.2\nseaborn==0.13.0\njupyter==1.0.0\nmlflow==2.8.1\njoblib==1.3.2\npytest==7.4.3\npytest-cov==4.1.0",
+          "src/main.py": "import pandas as pd\nimport numpy as np\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.metrics import accuracy_score, classification_report\nimport joblib\nimport mlflow\nimport mlflow.sklearn\n\ndef main():\n    print(f'🤖 Training model for {{projectName}}')\n    \n    # Load and prepare data (placeholder)\n    X = np.random.rand(1000, 10)\n    y = np.random.randint(0, 2, 1000)\n    \n    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)\n    \n    # Train model\n    model = RandomForestClassifier(n_estimators=100, random_state=42)\n    \n    with mlflow.start_run() as run:\n        model.fit(X_train, y_train)\n        \n        # Evaluate\n        y_pred = model.predict(X_test)\n        accuracy = accuracy_score(y_test, y_pred)\n        \n        # Log metrics\n        mlflow.log_metric('accuracy', accuracy)\n        mlflow.sklearn.log_model(model, 'model')\n        \n        # Save model\n        joblib.dump(model, 'model.joblib')\n        \n        print(f'✅ Model trained with accuracy: {accuracy:.4f}')\n        print(f'📊 MLflow run: {run.info.run_id}')\n\nif __name__ == '__main__': main()",
+          "notebooks/exploration.ipynb": "{\n \"cells\": [\n  {\"cell_type\": \"markdown\", \"metadata\": {}, \"source\": [\"# {{projectName}} - Data Exploration\\n\\n## Overview\\nThis notebook contains exploratory data analysis for {{description}}\\n\\n## Sections\\n1. Data Loading\\n2. Data Visualization\\n3. Feature Engineering\\n4. Initial Model Results\"]},\n  {\"cell_type\": \"code\", \"execution_count\": null, \"metadata\": {}, \"source\": [\"import pandas as pd\\nimport numpy as np\\nimport matplotlib.pyplot as plt\\nimport seaborn as sns\\n\\n%matplotlib inline\\n\\nprint('🔍 Starting data exploration for {{projectName}}')\"]}\n ],\n \"metadata\": {\"kernelspec\": {\"display_name\": \"Python 3\", \"language\": \"python\", \"name\": \"python3\"}}, \"nbformat\": 4, \"nbformat_minor\": 4\n}"
+        },
+        "directories": ["src", "data/raw", "data/processed", "models", "notebooks", "tests", "mlruns"],
+        "post_install": ["pip install -r requirements.txt", "git add .", "git commit -m \"Initial commit with ML scaffold\""]
+      }
+    },
+    "blockchain": {
+      "solidity": {
+        "name": "Solidity Smart Contracts",
+        "description": "Ethereum smart contracts with Hardhat, testing, and deployment scripts",
+        "tags": ["blockchain", "ethereum", "solidity", "hardhat"],
+        "complexity": "advanced",
+        "dependencies": ["node", "npm"],
+        "files": {
+          "package.json": {
+            "name": "{{projectName}}",
+            "version": "1.0.0",
+            "description": "{{description}}",
+            "scripts": { "compile": "hardhat compile", "test": "hardhat test", "deploy": "hardhat run scripts/deploy.js", "node": "hardhat node" },
+            "devDependencies": { "@nomicfoundation/hardhat-toolbox": "^4.0.0", "hardhat": "^2.19.0" }
+          },
+          "hardhat.config.js": "require('@nomicfoundation/hardhat-toolbox');\nmodule.exports = { solidity: '0.8.19', networks: { hardhat: {}, localhost: { url: 'http://127.0.0.1:8545' } }, paths: { sources: './contracts', tests: './test', cache: './cache', artifacts: './artifacts' } };",
+          "contracts/MyContract.sol": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.19;\n\ncontract {{projectNamePascalCase}} {\n    address public owner;\n    uint256 public counter;\n    \n    event CounterIncremented(address indexed by, uint256 newValue);\n    \n    constructor() {\n        owner = msg.sender;\n        counter = 0;\n    }\n    \n    function increment() external {\n        counter++;\n        emit CounterIncremented(msg.sender, counter);\n    }\n    \n    function getCounter() external view returns (uint256) {\n        return counter;\n    }\n}",
+          "test/MyContract.test.js": "const { expect } = require('chai');\nconst { ethers } = require('hardhat');\n\ndescribe('{{projectNamePascalCase}}', function () {\n    let myContract;\n    let owner;\n    \n    beforeEach(async function () {\n        [owner] = await ethers.getSigners();\n        const MyContract = await ethers.getContractFactory('{{projectNamePascalCase}}');\n        myContract = await MyContract.deploy();\n        await myContract.deployed();\n    });\n    \n    it('Should set the right owner', async function () {\n        expect(await myContract.owner()).to.equal(owner.address);\n    });\n    \n    it('Should increment counter', async function () {\n        await myContract.increment();\n        expect(await myContract.getCounter()).to.equal(1);\n    });\n});",
+          "scripts/deploy.js": "const hre = require('hardhat');\n\nasync function main() {\n    console.log('Deploying {{projectName}} contracts...');\n    \n    const MyContract = await hre.ethers.getContractFactory('{{projectNamePascalCase}}');\n    const myContract = await MyContract.deploy();\n    \n    await myContract.deployed();\n    console.log('{{projectNamePascalCase}} deployed to:', myContract.address);\n}\n\nmain().catch((error) => {\n    console.error(error);\n    process.exitCode = 1;\n});"
+        },
+        "directories": ["contracts", "scripts", "test"],
+        "post_install": ["npm install", "git add .", "git commit -m \"Initial commit with Solidity scaffold\""]
+      }
+    },
+    "cli": {
+      "rust-cli": {
+        "name": "Rust CLI Application",
+        "description": "High-performance CLI tool with Rust, clap, and proper error handling",
+        "tags": ["rust", "cli", "performance", "command-line"],
+        "complexity": "intermediate",
+        "dependencies": ["rust", "cargo"],
+        "files": {
+          "Cargo.toml": "[package]\nname = \"{{projectNameKebab}}\"\nversion = \"0.1.0\"\nedition = \"2021\"\ndescription = \"{{description}}\"\n\n[dependencies]\nclap = { version = \"4.4\", features = [\"derive\"] }\nanyhow = \"1.0\"\nthiserror = \"1.0\"\nserde = { version = \"1.0\", features = [\"derive\"] }\ntokio = { version = \"1.0\", features = [\"full\"] }\ncolored = \"2.0\"\n\n[[bin]]\nname = \"{{projectNameKebab}}\"\npath = \"src/main.rs\"",
+          "src/main.rs": "use clap::Parser;\nuse anyhow::Result;\nuse colored::*;\n\n#[derive(Parser)]\n#[command(name = \"{{projectNameKebab}}\")]\n#[command(about = \"{{description}}\")]\\nstruct Cli {\n    #[arg(short, long, help = \"Enable verbose output\")]\n    verbose: bool,\n    \n    #[arg(short, long, default_value_t = String::from(\"default\"), help = \"Operation mode\")]\n    mode: String,\n}\n\nfn main() -> Result<()> {\n    let cli = Cli::parse();\n    \n    if cli.verbose {\n        println!(\"{} Starting {{projectName}}...\", \"[INFO]\".green());\n    }\n    \n    match cli.mode.as_str() {\n        \"default\" => run_default_mode(),\n        \"advanced\" => run_advanced_mode(),\n        _ => {\n            eprintln!(\"{} Unknown mode: {}\", \"[ERROR]\".red(), cli.mode);\n            std::process::exit(1);\n        }\n    }\n    \n    Ok(())\n}\n\nfn run_default_mode() {\n    println!(\"🚀 {{projectName}} running in default mode\");\n}\n\nfn run_advanced_mode() {\n    println!(\"⚡ {{projectName}} running in advanced mode\");\n}",
+          "src/lib.rs": "use anyhow::Result;\nuse thiserror::Error;\n\n#[derive(Error, Debug)]\npub enum AppError {\n    #[error(\"Configuration error: {0}\")]\n    Config(String),\n    \n    #[error(\"Processing error: {0}\")]\n    Processing(String),\n}\n\npub struct Processor {\n    config: String,\n}\n\nimpl Processor {\n    pub fn new(config: String) -> Self {\n        Self { config }\n    }\n    \n    pub fn process(&self) -> Result<String> {\n        Ok(format!(\"Processed with config: {}\", self.config))\n    }\n}",
+          "tests/integration_tests.rs": "use assert_cmd::Command;\n\n#[test]\nfn test_cli_runs() {\n    let mut cmd = Command::cargo_bin(\"{{projectNameKebab}}\").unwrap();\n    cmd.arg(\"--help\").assert().success();\n}\n\n#[test]\nfn test_verbose_mode() {\n    let mut cmd = Command::cargo_bin(\"{{projectNameKebab}}\").unwrap();\n    cmd.arg(\"--verbose\").assert().success();\n}"
+        },
+        "directories": ["src", "tests"],
+        "post_install": ["cargo build", "cargo test", "git add .", "git commit -m \"Initial commit with Rust CLI scaffold\""]
+      }
+    },
+    "desktop": {
+      "tauri": {
+        "name": "Tauri Desktop App",
+        "description": "Cross-platform desktop app with Rust backend and web frontend",
+        "tags": ["desktop", "tauri", "rust", "cross-platform"],
+        "complexity": "advanced",
+        "dependencies": ["node", "npm", "rust", "cargo"],
+        "files": {
+          "package.json": {
+            "name": "{{projectName}}",
+            "private": true,
+            "version": "0.1.0",
+            "type": "module",
+            "scripts": { "dev": "vite", "build": "tsc && vite build", "preview": "vite preview", "tauri": "tauri" },
+            "dependencies": { "@tauri-apps/api": "^1.5.0" },
+            "devDependencies": { "@tauri-apps/cli": "^1.5.0", "vite": "^5.0.0", "typescript": "^5.0.0" }
+          },
+          "src-tauri/Cargo.toml": "[package]\nname = \"{{projectNameKebab}}\"\nversion = \"0.1.0\"\ndescription = \"{{description}}\"\n\n[build-dependencies]\ntauri-build = { version = \"1.5\", features = [] }\n\n[dependencies]\ntauri = { version = \"1.5\", features = [\"api-all\"] }\nserde = { version = \"1.0\", features = [\"derive\"] }\ntokio = { version = \"1.0\", features = [\"full\"] }\n\n[[bin]]\nname = \"{{projectNameKebab}}\"\npath = \"src/main.rs\"",
+          "src-tauri/src/main.rs": "#![cfg_attr(not(debug_assertions), windows_subsystem = \"windows\")]\n\nuse tauri::Manager;\n\n#[tauri::command]\ngreet(name: &str) -> String {\n    format!(\"Hello, {}! You've been greeted from Rust!\", name)\n}\n\nfn main() {\n    tauri::Builder::default()\n        .invoke_handler(tauri::generate_handler![greet])\n        .setup(|app| {\n            #[cfg(debug_assertions)]\n            let window = app.get_window(\"main\").unwrap();\n            window.open_devtools();\n            Ok(())\n        })\n        .run(tauri::generate_context!())\n        .expect(\"error while running tauri application\");\n}",
+          "src/App.tsx": "import { invoke } from '@tauri-apps/api/tauri';\nimport { useState } from 'react';\n\nfunction App() {\n  const [greetMsg, setGreetMsg] = useState('');\n  const [name, setName] = useState('');\n  \n  async function greet() {\n    setGreetMsg(await invoke('greet', { name }));\n  }\n  \n  return (\n    <div className=\"container\">\n      <div className=\"row\">\n        <div>\n          <input\n            value={name}\n            onChange={(e) => setName(e.currentTarget.value)}\n            placeholder=\"Enter a name...\"\n          />\n          <button onClick={greet}>Greet</button>\n        </div>\n      </div>\n      <p>{greetMsg}</p>\n    </div>\n  );\n}\n\nexport default App;"
+        },
+        "directories": ["src", "src-tauri"],
+        "post_install": ["npm install", "npm run tauri dev", "git add .", "git commit -m \"Initial commit with Tauri scaffold\""]
+      }
+    }
+  }
+}
