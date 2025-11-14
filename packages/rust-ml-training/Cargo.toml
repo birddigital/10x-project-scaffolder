@@ -1,0 +1,76 @@
+[package]
+name = "rust-ml-training"
+version = "0.1.0"
+edition = "2021"
+authors = ["Adrien Bird <adrien@birddigital.com>"]
+description = "High-performance Rust machine learning training framework with GPU acceleration"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/birddigital/10x-project-scaffolder"
+keywords = ["rust", "machine-learning", "training", "deep-learning", "ai", "candle", "cuda"]
+categories = ["science", "algorithms", "development-tools"]
+
+[dependencies]
+# Core ML framework
+candle-core = "0.15.6"
+candle-nn = "0.15.0"
+candle-transformers = "0.15.0"
+candle-datasets = "0.15.0"
+
+# Data processing
+ndarray = "0.15.6"
+tokenizers = "0.15.2"
+regex = "1.10.2"
+
+# Serialization
+serde = "1.0.136"
+serde_json = "1.0.108"
+
+# Async runtime
+tokio = { version = "1.36.0", features = ["full"] }
+
+# Parallel processing
+rayon = "1.8.0"
+
+# Error handling
+anyhow = "1.0.79"
+
+# Command line interface
+clap = { version = "4.5.4", features = ["derive"] }
+
+# Logging and tracing
+tracing = "0.1.40"
+tracing-subscriber = "0.3.18"
+
+# Configuration
+config = "0.14.0"
+
+# Progress bars
+indicatif = "0.17.8"
+
+[dev-dependencies]
+# Benchmarking
+criterion = "0.5.1"
+
+# Testing
+tempfile = "3.10.1"
+
+# Mocking for tests
+mockall = "0.12.1"
+
+[[bin]]
+name = "rust-ml-training"
+path = "src/main.rs"
+
+[lib]
+name = "rust_ml_training"
+path = "src/lib.rs"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+
+[profile.bench]
+debug = true
+opt-level = 3

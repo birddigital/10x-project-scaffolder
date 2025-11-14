@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "2.0.0",
   "database": {
     "web": {
       "nextjs": {
@@ -38,48 +38,38 @@
               "eslint": "^8.0.0",
               "eslint-config-next": "^14.0.0"
             }
-          },
-          "next.config.js": "const nextConfig = { experimental: { appDir: true } };\nmodule.exports = nextConfig;",
-          "tailwind.config.js": "/** @type {import('tailwindcss').Config} */\nmodule.exports = { content: ['./pages/**/*.{js,ts,jsx,tsx,mdx}', './components/**/*.{js,ts,jsx,tsx,mdx}', './app/**/*.{js,ts,jsx,tsx,mdx}'], theme: { extend: { colors: { border: 'hsl(var(--border))', input: 'hsl(var(--input))', ring: 'hsl(var(--ring))', background: 'hsl(var(--background))', foreground: 'hsl(var(--foreground))', primary: { DEFAULT: 'hsl(var(--primary))', foreground: 'hsl(var(--primary-foreground))' }, secondary: { DEFAULT: 'hsl(var(--secondary))', foreground: 'hsl(var(--secondary-foreground))' }, destructive: { DEFAULT: 'hsl(var(--destructive))', foreground: 'hsl(var(--destructive-foreground))' }, muted: { DEFAULT: 'hsl(var(--muted))', foreground: 'hsl(var(--muted-foreground))' }, accent: { DEFAULT: 'hsl(var(--accent))', foreground: 'hsl(var(--accent-foreground))' }, popover: { DEFAULT: 'hsl(var(--popover))', foreground: 'hsl(var(--popover-foreground))' }, card: { DEFAULT: 'hsl(var(--card))', foreground: 'hsl(var(--card-foreground))' } }, borderRadius: { lg: 'var(--radius)', md: 'calc(var(--radius) - 2px)', sm: 'calc(var(--radius) - 4px)' } } }, plugins: [require('tailwindcss-animate')], }",
-          "app/layout.tsx": "import type { Metadata } from 'next'\nimport { Inter } from 'next/font/google'\nimport './globals.css'\n\nconst inter = Inter({ subsets: ['latin'] })\n\nexport const metadata: Metadata = { title: '{{projectName}}', description: '{{description}}' }\n\nexport default function RootLayout({ children }: { children: React.ReactNode }) { return (\n<html lang=\"en\">\n<body className={inter.className}>{children}</body>\n</html>\n) }",
-          "app/page.tsx": "export default function Home() { return (\n<main className=\"flex min-h-screen flex-col items-center justify-between p-24\">\n<div className=\"z-10 w-full max-w-5xl items-center justify-between font-mono text-sm lg:flex\">\n<h1 className=\"text-4xl font-bold\">Welcome to {{projectName}}</h1>\n</div>\n</main>\n) }",
-          "app/globals.css": "@tailwind base;\n@tailwind components;\n@tailwind utilities;\n@layer base { :root { --background: 0 0% 100%; --foreground: 222.2 84% 4.9%; --card: 0 0% 100%; --card-foreground: 222.2 84% 4.9%; --popover: 0 0% 100%; --popover-foreground: 222.2 84% 4.9%; --primary: 222.2 47.4% 11.2%; --primary-foreground: 210 40% 98%; --secondary: 210 40% 96%; --secondary-foreground: 222.2 84% 4.9%; --muted: 210 40% 96%; --muted-foreground: 215.4 16.3% 46.9%; --accent: 210 40% 96%; --accent-foreground: 222.2 84% 4.9%; --destructive: 0 84.2% 60.2%; --destructive-foreground: 210 40% 98%; --border: 214.3 31.8% 91.4%; --input: 214.3 31.8% 91.4%; --ring: 222.2 84% 4.9%; --radius: 0.5rem; } .dark { --background: 222.2 84% 4.9%; --foreground: 210 40% 98%; --card: 222.2 84% 4.9%; --card-foreground: 210 40% 98%; --popover: 222.2 84% 4.9%; --popover-foreground: 210 40% 98%; --primary: 210 40% 98%; --primary-foreground: 222.2 47.4% 11.2%; --secondary: 217.2 32.6% 17.5%; --secondary-foreground: 210 40% 98%; --muted: 217.2 32.6% 17.5%; --muted-foreground: 215 20.2% 65.1%; --accent: 217.2 32.6% 17.5%; --accent-foreground: 210 40% 98%; --destructive: 0 62.8% 30.6%; --destructive-foreground: 210 40% 98%; --border: 217.2 32.6% 17.5%; --input: 217.2 32.6% 17.5%; --ring: 212.7 26.8% 83.9%; } } @layer base { * { @apply border-border; } body { @apply bg-background text-foreground; } }",
-          ".eslintrc.json": "{ \"extends\": [\"next/core-web-vitals\"] }",
-          "tsconfig.json": "{ \"compilerOptions\": { \"target\": \"es5\", \"lib\": [\"dom\", \"dom.iterable\", \"es6\"], \"allowJs\": true, \"skipLibCheck\": true, \"strict\": true, \"forceConsistentCasingInFileNames\": true, \"noEmit\": true, \"esModuleInterop\": true, \"module\": \"esnext\", \"moduleResolution\": \"node\", \"resolveJsonModule\": true, \"isolatedModules\": true, \"jsx\": \"preserve\", \"incremental\": true, \"plugins\": [ { \"name\": \"next\" } ], \"paths\": { \"@/*\": [\"./*\"] } }, \"include\": [\"next-env.d.ts\", \"**/*.ts\", \"**/*.tsx\", \".next/types/**/*.ts\"], \"exclude\": [\"node_modules\"] }"
+          }
         },
         "directories": ["app", "components", "lib", "public"],
-        "post_install": ["npm install", "git add .", "git commit -m \"Initial commit with Next.js scaffold\""],
-        "github_config": {
-          "has_pages": true,
-          "has_wiki": false,
-          "auto_init": false,
-          "default_branch": "main"
-        }
+        "post_install": ["npm install", "git add .", "git commit -m \"Initial commit with Next.js scaffold\""]
       },
       "react": {
         "name": "React SPA with Vite",
         "description": "Modern React SPA with Vite, TypeScript, and Tailwind",
         "tags": ["react", "vite", "typescript", "spa"],
         "complexity": "intermediate",
-        "dependencies": ["node", "npm"],
-        "files": {
-          "package.json": {
-            "name": "{{projectName}}",
-            "private": true,
-            "version": "0.0.0",
-            "type": "module",
-            "scripts": { "dev": "vite", "build": "tsc && vite build", "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0", "preview": "vite preview" },
-            "dependencies": { "react": "^18.2.0", "react-dom": "^18.2.0" },
-            "devDependencies": { "@types/react": "^18.2.43", "@types/react-dom": "^18.2.17", "@typescript-eslint/eslint-plugin": "^6.14.0", "@typescript-eslint/parser": "^6.14.0", "@vitejs/plugin-react": "^4.2.1", "autoprefixer": "^10.4.16", "eslint": "^8.55.0", "eslint-plugin-react-hooks": "^4.6.0", "eslint-plugin-react-refresh": "^0.4.5", "postcss": "^8.4.32", "tailwindcss": "^3.3.6", "typescript": "^5.2.2", "vite": "^5.0.8" }
-          },
-          "vite.config.ts": "import { defineConfig } from 'vite'\nimport react from '@vitejs/plugin-react'\nexport default defineConfig({ plugins: [react()], server: { port: 3000 } })",
-          "tsconfig.json": "{ \"compilerOptions\": { \"target\": \"ES2020\", \"useDefineForClassFields\": true, \"lib\": [\"ES2020\", \"DOM\", \"DOM.Iterable\"], \"module\": \"ESNext\", \"skipLibCheck\": true, \"moduleResolution\": \"bundler\", \"allowImportingTsExtensions\": true, \"resolveJsonModule\": true, \"isolatedModules\": true, \"noEmit\": true, \"jsx\": \"react-jsx\", \"strict\": true, \"noUnusedLocals\": true, \"noUnusedParameters\": true, \"noFallthroughCasesInSwitch\": true }, \"include\": [\"src\"], \"references\": [{ \"path\": \"./tsconfig.node.json\"}] }",
-          "src/App.tsx": "import { useState } from 'react'\nimport './App.css'\n\nfunction App() { const [count, setCount] = useState(0)\nreturn (\n<div className=\"min-h-screen bg-gray-100\">\n<div className=\"container mx-auto p-8\">\n<h1 className=\"text-4xl font-bold mb-8\">{{projectName}}</h1>\n<div className=\"bg-white rounded-lg shadow-md p-6\">\n<button onClick={() => setCount((count) => count + 1)} className=\"bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded\">\ncount is {count}\n</button>\n<p className=\"mt-4 text-gray-600\">Edit src/App.tsx and save to test HMR</p>\n</div>\n</div>\n</div>\n) }",
-          "src/index.css": "@tailwind base;\n@tailwind components;\n@tailwind utilities;",
-          "index.html": "<!doctype html><html lang=\"en\"><head><meta charset=\"UTF-8\" /><link rel=\"icon\" type=\"image/svg+xml\" href=\"/vite.svg\" /><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" /><title>{{projectName}}</title></head><body><div id=\"root\"></div><script type=\"module\" src=\"/src/main.tsx\"></script></body></html>"
-        },
-        "directories": ["src", "public"],
-        "post_install": ["npm install", "git add .", "git commit -m \"Initial commit with React Vite scaffold\""]
+        "dependencies": ["node", "npm"]
+      },
+      "vue": {
+        "name": "Vue.js 3 Application",
+        "description": "Modern Vue 3 with Composition API, TypeScript, and Vite",
+        "tags": ["vue", "typescript", "composition-api", "spa"],
+        "complexity": "intermediate",
+        "dependencies": ["node", "npm"]
+      },
+      "angular": {
+        "name": "Angular Enterprise App",
+        "description": "Full-featured Angular app with NgRx, Material Design, and enterprise patterns",
+        "tags": ["angular", "typescript", "ngrx", "material"],
+        "complexity": "advanced",
+        "dependencies": ["node", "npm", "angular-cli"]
+      },
+      "svelte": {
+        "name": "SvelteKit Application",
+        "description": "Modern SvelteKit with TypeScript and advanced routing",
+        "tags": ["svelte", "sveltekit", "typescript", "ssr"],
+        "complexity": "intermediate",
+        "dependencies": ["node", "npm"]
       }
     },
     "api": {
@@ -88,37 +78,50 @@
         "description": "Production-ready Express API with TypeScript, authentication, and testing",
         "tags": ["nodejs", "express", "api", "typescript"],
         "complexity": "intermediate",
-        "dependencies": ["node", "npm"],
-        "files": {
-          "package.json": {
-            "name": "{{projectName}}",
-            "version": "1.0.0",
-            "description": "{{description}}",
-            "main": "dist/server.js",
-            "scripts": { "build": "tsc", "start": "node dist/server.js", "dev": "nodemon src/server.ts", "test": "jest", "test:watch": "jest --watch" },
-            "dependencies": { "express": "^4.18.2", "cors": "^2.8.5", "helmet": "^7.1.0", "dotenv": "^16.3.1", "bcryptjs": "^2.4.3", "jsonwebtoken": "^9.0.2" },
-            "devDependencies": { "@types/express": "^4.17.21", "@types/cors": "^2.8.17", "@types/bcryptjs": "^2.4.6", "@types/jsonwebtoken": "^9.0.5", "@types/node": "^20.10.0", "typescript": "^5.3.0", "nodemon": "^3.0.2", "ts-node": "^10.9.1", "jest": "^29.7.0", "@types/jest": "^29.5.8" }
-          },
-          "tsconfig.json": "{ \"compilerOptions\": { \"target\": \"ES2020\", \"module\": \"commonjs\", \"lib\": [\"ES2020\"], \"outDir\": \"./dist\", \"rootDir\": \"./src\", \"strict\": true, \"esModuleInterop\": true, \"skipLibCheck\": true, \"forceConsistentCasingInFileNames\": true }, \"include\": [\"src/**/*\"], \"exclude\": [\"node_modules\", \"dist\"] }",
-          "src/server.ts": "import express from 'express';\nimport cors from 'cors';\nimport helmet from 'helmet';\nimport dotenv from 'dotenv';\n\ndotenv.config();\n\nconst app = express();\nconst PORT = process.env.PORT || 3000;\n\napp.use(helmet());\napp.use(cors());\napp.use(express.json());\n\napp.get('/api/health', (req, res) => { res.json({ status: 'OK', timestamp: new Date().toISOString() }); });\n\napp.listen(PORT, () => { console.log(\`🚀 Server running on port \${PORT}\`); });",
-          ".env.example": "PORT=3000\nNODE_ENV=development\nJWT_SECRET=your-super-secret-jwt-key\nDATABASE_URL=mongodb://localhost:27017/{{projectName}}"
-        },
-        "directories": ["src/routes", "src/middleware", "src/controllers", "src/models", "src/utils", "tests"],
-        "post_install": ["npm install", "git add .", "git commit -m \"Initial commit with Express API scaffold\""]
+        "dependencies": ["node", "npm"]
       },
       "fastapi": {
         "name": "FastAPI Python Service",
         "description": "High-performance Python API with FastAPI, SQLAlchemy, and authentication",
         "tags": ["python", "fastapi", "api", "sqlalchemy"],
         "complexity": "advanced",
-        "dependencies": ["python", "pip"],
+        "dependencies": ["python", "pip"]
+      },
+      "gofastapi": {
+        "name": "Go FastAPI Server",
+        "description": "Production-ready Go API server with JWT auth, health checks, and OpenAPI documentation",
+        "tags": ["go", "gin", "jwt", "openapi", "production"],
+        "complexity": "advanced",
+        "dependencies": ["go"],
         "files": {
-          "requirements.txt": "fastapi==0.104.1\nuvicorn[standard]==0.24.0\nsqlalchemy==2.0.23\nalembic==1.13.0\npydantic==2.5.0\npython-jose[cryptography]==3.3.0\npasslib[bcrypt]==1.7.4\npython-multipart==0.0.6\ndecouple==0.0.0\npytest==7.4.3\npytest-asyncio==0.21.1\nhttpx==0.25.2",
-          "main.py": "from fastapi import FastAPI\nfrom fastapi.middleware.cors import CORSMiddleware\nfrom contextlib import asynccontextmanager\nimport uvicorn\n\n@asynccontextmanager\nasync def lifespan(app: FastAPI): startup(); yield; shutdown()\n\napp = FastAPI(title='{{projectName}}', description='{{description}}', lifespan=lifespan)\n\napp.add_middleware(CORSMiddleware, allow_origins=['*'], allow_credentials=True, allow_methods=['*'], allow_headers=['*'])\n\n@app.get('/') async def root(): return {'message': '{{projectName}} API', 'status': 'running'}\n\n@app.get('/health') async def health(): return {'status': 'healthy', 'service': '{{projectName}}'}\n\nif __name__ == '__main__': uvicorn.run(app, host='0.0.0.0', port=8000)\n\ndef startup(): print('🚀 Starting {{projectName}} API...')\ndef shutdown(): print('🛑 Shutting down {{projectName}} API...')",
-          "pyproject.toml": "[build-system]\nrequires = ['setuptools>=61.0', 'wheel']\nbuild-backend = 'setuptools.build_meta'\n\n[project]\nname = '{{projectName}}'\nversion = '1.0.0'\ndescription = '{{description}}'\ndependencies = [\n    'fastapi>=0.104.1',\n    'uvicorn[standard]>=0.24.0',\n    'sqlalchemy>=2.0.23',\n    'pydantic>=2.5.0'\n]"
+          "go.mod": {
+            "module": "{{projectNameKebab}}/v2",
+            "go": "1.23",
+            "require": [
+              "github.com/gin-gonic/gin v1.10.0",
+              "github.com/golang-jwt/jwt/v5 v5.2.1",
+              "github.com/google/uuid v1.6.0",
+              "gopkg.in/yaml.v3 v3.0.1"
+            ]
+          },
+          "main.go": "package main\n\nimport (\n\t\"{{projectNameKebab}}/pkg/server\"\n\t\"{{projectNameKebab}}/pkg/auth\"\n\t\"{{projectNameKebab}}/pkg/cors\"\n\t\"{{projectNameKebab}}/pkg/health\"\n)\n\nfunc main() {\n\t// Create server with configuration\n\tsrv := server.New(server.Config{\n\t\tPort:         8080,\n\t\tMode:         gin.ReleaseMode,\n\t\tEnableSwagger: true,\n\t\tEnableHealth:  true,\n\t\tCORSOrigins:   []string{\"*\"},\n\t})\n\n\t// Setup authentication\n\tjwtConfig := auth.DefaultJWTConfig()\n\tsrv.Use(auth.JWTMiddleware(jwtConfig))\n\n\t// Setup CORS\n\tsrv.Use(cors.Middleware(cors.Config{\n\t\tOrigins: []string{\"*\"},\n\t\tMethods: []string{\"GET\", \"POST\", \"PUT\", \"DELETE\", \"OPTIONS\"},\n\t\tHeaders: []string{\"*\"},\n\t}))\n\n\t// Add health check endpoints\n\thealth.SetupRoutes(srv.Router())\n\n\t// Start server\n\tsrv.Start()\n}"
         },
-        "directories": ["app", "app/api", "app/core", "app/models", "app/schemas", "app/services", "tests"],
-        "post_install": ["pip install -r requirements.txt", "git add .", "git commit -m \"Initial commit with FastAPI scaffold\""]
+        "directories": ["cmd", "pkg/server", "pkg/auth", "pkg/cors", "pkg/health", "pkg/middleware", "pkg/swagger", "examples"],
+        "post_install": ["go mod tidy", "go mod vendor", "git add .", "git commit -m \"Initial commit with Go FastAPI scaffold\""]
+      },
+      "django": {
+        "name": "Django REST API",
+        "description": "Enterprise Django API with DRF, PostgreSQL, JWT auth, and Django REST Framework",
+        "tags": ["python", "django", "rest", "postgresql"],
+        "complexity": "advanced",
+        "dependencies": ["python", "pip"]
+      },
+      "spring": {
+        "name": "Spring Boot API",
+        "description": "Enterprise Spring Boot API with Spring Security, JPA, and PostgreSQL",
+        "tags": ["java", "spring", "maven", "postgresql"],
+        "complexity": "advanced",
+        "dependencies": ["java", "maven"]
       }
     },
     "mobile": {
@@ -127,20 +130,28 @@
         "description": "Cross-platform mobile app with React Native, TypeScript, and navigation",
         "tags": ["mobile", "react-native", "typescript", "cross-platform"],
         "complexity": "advanced",
-        "dependencies": ["node", "npm", "react-native-cli"],
-        "files": {
-          "package.json": {
-            "name": "{{projectName}}",
-            "version": "1.0.0",
-            "private": true,
-            "scripts": { "android": "react-native run-android", "ios": "react-native run-ios", "lint": "eslint . --ext .js,.jsx,.ts,.tsx", "start": "react-native start", "test": "jest" },
-            "dependencies": { "react": "18.2.0", "react-native": "0.72.6", "@react-navigation/native": "^6.1.9", "@react-navigation/stack": "^6.3.20", "react-native-screens": "^3.27.0", "react-native-safe-area-context": "^4.7.4", "react-native-gesture-handler": "^2.13.4" },
-            "devDependencies": { "@babel/core": "^7.20.0", "@babel/preset-env": "^7.20.0", "@babel/runtime": "^7.20.0", "@react-native/eslint-config": "^0.72.2", "@react-native/metro-config": "^0.72.11", "@tsconfig/react-native": "^3.0.0", "@types/react": "^18.0.24", "@types/react-test-renderer": "^18.0.0", "babel-jest": "^29.2.1", "eslint": "^8.19.0", "jest": "^29.2.1", "metro-react-native-babel-preset": "0.76.8", "prettier": "^2.4.1", "react-test-renderer": "18.2.0", "typescript": "4.8.4" }
-          },
-          "App.tsx": "import React from 'react';\nimport { NavigationContainer } from '@react-navigation/native';\nimport { createStackNavigator } from '@react-navigation/stack';\nimport HomeScreen from './src/screens/HomeScreen';\n\nconst Stack = createStackNavigator();\n\nexport default function App() {\n  return (\n    <NavigationContainer>\n      <Stack.Navigator>\n        <Stack.Screen name=\"Home\" component={HomeScreen} options={{ title: '{{projectName}}' }} />\n      </Stack.Navigator>\n    </NavigationContainer>\n  );\n}"
-        },
-        "directories": ["src/screens", "src/components", "src/navigation", "src/services", "src/types", "android", "ios"],
-        "post_install": ["npm install", "npx react-native link", "git add .", "git commit -m \"Initial commit with React Native scaffold\""]
+        "dependencies": ["node", "npm", "react-native-cli"]
+      },
+      "flutter": {
+        "name": "Flutter Cross-Platform App",
+        "description": "Flutter app with Material Design, state management, and platform-specific code",
+        "tags": ["flutter", "dart", "cross-platform", "material"],
+        "complexity": "intermediate",
+        "dependencies": ["flutter", "dart"]
+      },
+      "swiftui": {
+        "name": "Swift iOS App",
+        "description": "Modern SwiftUI iOS app with Combine, Core Data, and platform integration",
+        "tags": ["ios", "swiftui", "swift", "combine"],
+        "complexity": "advanced",
+        "dependencies": ["xcode", "swift"]
+      },
+      "kotlin": {
+        "name": "Kotlin Android App",
+        "description": "Modern Android app with Jetpack Compose, ViewModel, and architecture components",
+        "tags": ["android", "kotlin", "jetpack-compose", "mvvm"],
+        "complexity": "advanced",
+        "dependencies": ["android-studio", "kotlin"]
       }
     },
     "ml": {
@@ -149,14 +160,51 @@
         "description": "Machine learning project with scikit-learn, pandas, and experiment tracking",
         "tags": ["python", "machine-learning", "scikit-learn", "data-science"],
         "complexity": "advanced",
-        "dependencies": ["python", "pip"],
+        "dependencies": ["python", "pip"]
+      },
+      "rust-ml": {
+        "name": "Rust ML Training Pipeline",
+        "description": "High-performance Rust machine learning with tokenizers, embeddings, and training orchestration",
+        "tags": ["rust", "machine-learning", "tokenizers", "embeddings", "training"],
+        "complexity": "expert",
+        "dependencies": ["rust", "cargo"],
         "files": {
-          "requirements.txt": "scikit-learn==1.3.2\npandas==2.1.4\nnumpy==1.25.2\nmatplotlib==3.8.2\nseaborn==0.13.0\njupyter==1.0.0\nmlflow==2.8.1\njoblib==1.3.2\npytest==7.4.3\npytest-cov==4.1.0",
-          "src/main.py": "import pandas as pd\nimport numpy as np\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.metrics import accuracy_score, classification_report\nimport joblib\nimport mlflow\nimport mlflow.sklearn\n\ndef main():\n    print(f'🤖 Training model for {{projectName}}')\n    \n    # Load and prepare data (placeholder)\n    X = np.random.rand(1000, 10)\n    y = np.random.randint(0, 2, 1000)\n    \n    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)\n    \n    # Train model\n    model = RandomForestClassifier(n_estimators=100, random_state=42)\n    \n    with mlflow.start_run() as run:\n        model.fit(X_train, y_train)\n        \n        # Evaluate\n        y_pred = model.predict(X_test)\n        accuracy = accuracy_score(y_test, y_pred)\n        \n        # Log metrics\n        mlflow.log_metric('accuracy', accuracy)\n        mlflow.sklearn.log_model(model, 'model')\n        \n        # Save model\n        joblib.dump(model, 'model.joblib')\n        \n        print(f'✅ Model trained with accuracy: {accuracy:.4f}')\n        print(f'📊 MLflow run: {run.info.run_id}')\n\nif __name__ == '__main__': main()",
-          "notebooks/exploration.ipynb": "{\n \"cells\": [\n  {\"cell_type\": \"markdown\", \"metadata\": {}, \"source\": [\"# {{projectName}} - Data Exploration\\n\\n## Overview\\nThis notebook contains exploratory data analysis for {{description}}\\n\\n## Sections\\n1. Data Loading\\n2. Data Visualization\\n3. Feature Engineering\\n4. Initial Model Results\"]},\n  {\"cell_type\": \"code\", \"execution_count\": null, \"metadata\": {}, \"source\": [\"import pandas as pd\\nimport numpy as np\\nimport matplotlib.pyplot as plt\\nimport seaborn as sns\\n\\n%matplotlib inline\\n\\nprint('🔍 Starting data exploration for {{projectName}}')\"]}\n ],\n \"metadata\": {\"kernelspec\": {\"display_name\": \"Python 3\", \"language\": \"python\", \"name\": \"python3\"}}, \"nbformat\": 4, \"nbformat_minor\": 4\n}"
+          "Cargo.toml": {
+            "package": {"name": "{{projectNameKebab}}", "version": "0.1.0", "edition": "2021"},
+            "dependencies": {
+              "ndarray": "0.15.6",
+              "tch": "0.15.0",
+              "tokenizers": "0.15.2",
+              "regex": "1.10.2",
+              "serde": "1.0.136",
+              "serde_json": "1.0.108",
+              "tokio": { "version": "1.36.0", "features": ["full"] },
+              "rayon": "1.8.0",
+              "anyhow": "1.0.79"
+            },
+            "dev-dependencies": {
+              "criterion": "0.5.1",
+              "tempfile": "3.10.1"
+            }
+          },
+          "src/main.rs": "use anyhow::Result;\nuse ndarray::Array2;\nuse std::time::Instant;\n\nmod data;\nmod models;\nmod training;\nmod tokenizers;\nmod embeddings;\nmod utils;\n\nuse models::{MLPClassifier, Model};\nuse training::{Trainer, TrainingConfig};\nuse data::{Dataset, DataSplitter};\n\nfn main() -> Result<()> {\n    println!(\"🤖 Starting {{projectName}} ML Training Pipeline\");\n\n    // Load and prepare data\n    let mut dataset = Dataset::new(\"data/\")?;\n    dataset.load()?;\n    let (train_data, val_data) = DataSplitter::new(0.8).split(&dataset)?;\n\n    println!(\"📊 Dataset: {} samples\", train_data.len());\n\n    // Create model\n    let mut model = MLPClassifier::new(\n        train_data.n_features(),\n        vec![256, 128, 64],\n        10,\n    )?;\n\n    // Setup trainer\n    let config = TrainingConfig {\n        epochs: 100,\n        batch_size: 32,\n        learning_rate: 0.001,\n        validation_split: 0.2,\n    };\n\n    let mut trainer = Trainer::new(config);\n\n    // Train model\n    let start_time = Instant::now();\n    let history = trainer.train(&mut model, &train_data, Some(&val_data))?;\n    let training_time = start_time.elapsed();\n\n    println!(\"⚡ Training completed in {:?}\", training_time);\n    println!(\"📈 Final accuracy: {:.4}%\", history.final_accuracy * 100.0);\n\n    // Save model\n    model.save(\"models/{{projectNameKebab}}.mlp\")?;\n    println!(\"💾 Model saved successfully\");\n\n    Ok(())\n}"
         },
-        "directories": ["src", "data/raw", "data/processed", "models", "notebooks", "tests", "mlruns"],
-        "post_install": ["pip install -r requirements.txt", "git add .", "git commit -m \"Initial commit with ML scaffold\""]
+        "directories": ["src/data", "src/models", "src/training", "src/tokenizers", "src/embeddings", "data", "models", "logs"],
+        "post_install": ["cargo build --release", "cargo test", "mkdir -p data models logs"]
+      },
+      "tensorflow-rust": {
+        "name": "TensorFlow Rust Training",
+        "description": "Deep learning with TensorFlow Rust API, GPU acceleration, and distributed training",
+        "tags": ["rust", "tensorflow", "deep-learning", "gpu", "distributed"],
+        "complexity": "expert",
+        "dependencies": ["rust", "cargo", "tensorflow"]
+      },
+      "pytorch-rust": {
+        "name": "PyTorch Rust Bindings",
+        "description": "PyTorch training with Rust tch bindings, custom ops, and C++ interop",
+        "tags": ["rust", "pytorch", "deep-learning", "tch", "cpp"],
+        "complexity": "expert",
+        "dependencies": ["rust", "cargo", "tch"]
       }
     },
     "blockchain": {
@@ -165,22 +213,28 @@
         "description": "Ethereum smart contracts with Hardhat, testing, and deployment scripts",
         "tags": ["blockchain", "ethereum", "solidity", "hardhat"],
         "complexity": "advanced",
-        "dependencies": ["node", "npm"],
-        "files": {
-          "package.json": {
-            "name": "{{projectName}}",
-            "version": "1.0.0",
-            "description": "{{description}}",
-            "scripts": { "compile": "hardhat compile", "test": "hardhat test", "deploy": "hardhat run scripts/deploy.js", "node": "hardhat node" },
-            "devDependencies": { "@nomicfoundation/hardhat-toolbox": "^4.0.0", "hardhat": "^2.19.0" }
-          },
-          "hardhat.config.js": "require('@nomicfoundation/hardhat-toolbox');\nmodule.exports = { solidity: '0.8.19', networks: { hardhat: {}, localhost: { url: 'http://127.0.0.1:8545' } }, paths: { sources: './contracts', tests: './test', cache: './cache', artifacts: './artifacts' } };",
-          "contracts/MyContract.sol": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.19;\n\ncontract {{projectNamePascalCase}} {\n    address public owner;\n    uint256 public counter;\n    \n    event CounterIncremented(address indexed by, uint256 newValue);\n    \n    constructor() {\n        owner = msg.sender;\n        counter = 0;\n    }\n    \n    function increment() external {\n        counter++;\n        emit CounterIncremented(msg.sender, counter);\n    }\n    \n    function getCounter() external view returns (uint256) {\n        return counter;\n    }\n}",
-          "test/MyContract.test.js": "const { expect } = require('chai');\nconst { ethers } = require('hardhat');\n\ndescribe('{{projectNamePascalCase}}', function () {\n    let myContract;\n    let owner;\n    \n    beforeEach(async function () {\n        [owner] = await ethers.getSigners();\n        const MyContract = await ethers.getContractFactory('{{projectNamePascalCase}}');\n        myContract = await MyContract.deploy();\n        await myContract.deployed();\n    });\n    \n    it('Should set the right owner', async function () {\n        expect(await myContract.owner()).to.equal(owner.address);\n    });\n    \n    it('Should increment counter', async function () {\n        await myContract.increment();\n        expect(await myContract.getCounter()).to.equal(1);\n    });\n});",
-          "scripts/deploy.js": "const hre = require('hardhat');\n\nasync function main() {\n    console.log('Deploying {{projectName}} contracts...');\n    \n    const MyContract = await hre.ethers.getContractFactory('{{projectNamePascalCase}}');\n    const myContract = await MyContract.deploy();\n    \n    await myContract.deployed();\n    console.log('{{projectNamePascalCase}} deployed to:', myContract.address);\n}\n\nmain().catch((error) => {\n    console.error(error);\n    process.exitCode = 1;\n});"
-        },
-        "directories": ["contracts", "scripts", "test"],
-        "post_install": ["npm install", "git add .", "git commit -m \"Initial commit with Solidity scaffold\""]
+        "dependencies": ["node", "npm"]
+      },
+      "rust-blockchain": {
+        "name": "Rust Blockchain Node",
+        "description": "High-performance blockchain node in Rust with consensus, networking, and smart contracts",
+        "tags": ["rust", "blockchain", "consensus", "networking"],
+        "complexity": "expert",
+        "dependencies": ["rust", "cargo"]
+      },
+      "cosmwasm": {
+        "name": "CosmWasm Smart Contracts",
+        "description": "Cosmos SDK smart contracts in Rust with IBC, governance, and token standards",
+        "tags": ["rust", "cosmos", "wasm", "ibc"],
+        "complexity": "expert",
+        "dependencies": ["rust", "cargo"]
+      },
+      "solana": {
+        "name": "Solana Programs",
+        "description": "Rust-based Solana smart contracts with high-performance and low-cost transactions",
+        "tags": ["rust", "solana", "anchor", "programs"],
+        "complexity": "expert",
+        "dependencies": ["rust", "cargo", "anchor-cli"]
       }
     },
     "cli": {
@@ -189,15 +243,38 @@
         "description": "High-performance CLI tool with Rust, clap, and proper error handling",
         "tags": ["rust", "cli", "performance", "command-line"],
         "complexity": "intermediate",
-        "dependencies": ["rust", "cargo"],
+        "dependencies": ["rust", "cargo"]
+      },
+      "gofastapi-cli": {
+        "name": "Go FastAPI Client Generator",
+        "description": "Advanced CLI tool for generating production-ready Go clients from any REST/GraphQL API with real-world validation",
+        "tags": ["go", "cli", "api", "client-generation", "oauth2"],
+        "complexity": "expert",
+        "dependencies": ["go"],
         "files": {
-          "Cargo.toml": "[package]\nname = \"{{projectNameKebab}}\"\nversion = \"0.1.0\"\nedition = \"2021\"\ndescription = \"{{description}}\"\n\n[dependencies]\nclap = { version = \"4.4\", features = [\"derive\"] }\nanyhow = \"1.0\"\nthiserror = \"1.0\"\nserde = { version = \"1.0\", features = [\"derive\"] }\ntokio = { version = \"1.0\", features = [\"full\"] }\ncolored = \"2.0\"\n\n[[bin]]\nname = \"{{projectNameKebab}}\"\npath = \"src/main.rs\"",
-          "src/main.rs": "use clap::Parser;\nuse anyhow::Result;\nuse colored::*;\n\n#[derive(Parser)]\n#[command(name = \"{{projectNameKebab}}\")]\n#[command(about = \"{{description}}\")]\\nstruct Cli {\n    #[arg(short, long, help = \"Enable verbose output\")]\n    verbose: bool,\n    \n    #[arg(short, long, default_value_t = String::from(\"default\"), help = \"Operation mode\")]\n    mode: String,\n}\n\nfn main() -> Result<()> {\n    let cli = Cli::parse();\n    \n    if cli.verbose {\n        println!(\"{} Starting {{projectName}}...\", \"[INFO]\".green());\n    }\n    \n    match cli.mode.as_str() {\n        \"default\" => run_default_mode(),\n        \"advanced\" => run_advanced_mode(),\n        _ => {\n            eprintln!(\"{} Unknown mode: {}\", \"[ERROR]\".red(), cli.mode);\n            std::process::exit(1);\n        }\n    }\n    \n    Ok(())\n}\n\nfn run_default_mode() {\n    println!(\"🚀 {{projectName}} running in default mode\");\n}\n\nfn run_advanced_mode() {\n    println!(\"⚡ {{projectName}} running in advanced mode\");\n}",
-          "src/lib.rs": "use anyhow::Result;\nuse thiserror::Error;\n\n#[derive(Error, Debug)]\npub enum AppError {\n    #[error(\"Configuration error: {0}\")]\n    Config(String),\n    \n    #[error(\"Processing error: {0}\")]\n    Processing(String),\n}\n\npub struct Processor {\n    config: String,\n}\n\nimpl Processor {\n    pub fn new(config: String) -> Self {\n        Self { config }\n    }\n    \n    pub fn process(&self) -> Result<String> {\n        Ok(format!(\"Processed with config: {}\", self.config))\n    }\n}",
-          "tests/integration_tests.rs": "use assert_cmd::Command;\n\n#[test]\nfn test_cli_runs() {\n    let mut cmd = Command::cargo_bin(\"{{projectNameKebab}}\").unwrap();\n    cmd.arg(\"--help\").assert().success();\n}\n\n#[test]\nfn test_verbose_mode() {\n    let mut cmd = Command::cargo_bin(\"{{projectNameKebab}}\").unwrap();\n    cmd.arg(\"--verbose\").assert().success();\n}"
+          "go.mod": {
+            "module": "{{projectNameKebab}}/v2",
+            "go": "1.21",
+            "require": [
+              "github.com/spf13/cobra v1.8.0",
+              "github.com/golang-jwt/jwt/v4 v4.5.0",
+              "gopkg.in/yaml.v3 v3.0.1",
+              "golang.org/x/time v0.5.0",
+              "github.com/fatih/color v1.16.0",
+              "github.com/sirupsen/logrus v1.9.3"
+            ]
+          },
+          "cmd/root.go": "package cmd\n\nimport (\n\t\"fmt\"\n\t\"os\"\n\n\t\"{{projectNameKebab}}/cmd/generate\"\n\t\"{{projectNameKebab}}/cmd/discover\"\n\t\"{{projectNameKebab}}/cmd/validate\"\n\t\"{{projectNameKebab}}/pkg/version\"\n\n\t\"github.com/spf13/cobra\"\n)\n\nvar rootCmd = &cobra.Command{\n\tUse:   \"go-fastapi\",\n\tShort: \"Generate Go clients from any API\",\n\tLong: `{{projectNameKebab}} - Advanced CLI tool for generating production-ready Go clients\\nfrom any REST/GraphQL API with real-world validation against 19+ production APIs`,\n\tVersion: version.Version,\n\tRun: func(cmd *cobra.Command, args []string) {\n\t\tfmt.Println(\"Use one of the available commands:\")\n\t\tfmt.Println(\"  generate - Generate Go client from API\")\n\t\tfmt.Println(\"  discover - Discover API endpoints\")\n\t\tfmt.Println(\"  validate - Validate API connectivity\")\n\t},\n}\n\nfunc init() {\n\trootCmd.AddCommand(generate.GenerateCmd)\n\trootCmd.AddCommand(discover.DiscoverCmd)\n\trootCmd.AddCommand(validate.ValidateCmd)\n}\n\nfunc main() {\n\tif err := rootCmd.Execute(); err != nil {\n\t\tos.Exit(1)\n\t}\n}"
         },
-        "directories": ["src", "tests"],
-        "post_install": ["cargo build", "cargo test", "git add .", "git commit -m \"Initial commit with Rust CLI scaffold\""]
+        "directories": ["cmd/generate", "cmd/discover", "cmd/validate", "pkg/discovery", "pkg/generation", "pkg/authentication", "pkg/features"],
+        "post_install": ["go mod tidy", "go build -o go-fastapi", "./go-fastapi --help"]
+      },
+      "golang-cli": {
+        "name": "Go CLI Framework",
+        "description": "Modular Go CLI framework with plugins, config management, and command registry",
+        "tags": ["go", "cli", "plugins", "cobra"],
+        "complexity": "intermediate",
+        "dependencies": ["go"]
       }
     },
     "desktop": {
@@ -206,23 +283,109 @@
         "description": "Cross-platform desktop app with Rust backend and web frontend",
         "tags": ["desktop", "tauri", "rust", "cross-platform"],
         "complexity": "advanced",
-        "dependencies": ["node", "npm", "rust", "cargo"],
+        "dependencies": ["node", "npm", "rust", "cargo"]
+      },
+      "slint": {
+        "name": "Slint Desktop IDE",
+        "description": "Rust-based lightweight IDE with LSP support, syntax highlighting, and plugin system",
+        "tags": ["rust", "desktop", "ide", "lsp", "editor"],
+        "complexity": "expert",
+        "dependencies": ["rust", "cargo"]
+      }
+    },
+    "rust-compute": {
+      "rust-training": {
+        "name": "Rust Training Framework",
+        "description": "Heavy compute training framework with GPU acceleration, distributed training, and model optimization",
+        "tags": ["rust", "training", "gpu", "distributed", "optimization"],
+        "complexity": "expert",
+        "dependencies": ["rust", "cargo"],
         "files": {
-          "package.json": {
-            "name": "{{projectName}}",
-            "private": true,
-            "version": "0.1.0",
-            "type": "module",
-            "scripts": { "dev": "vite", "build": "tsc && vite build", "preview": "vite preview", "tauri": "tauri" },
-            "dependencies": { "@tauri-apps/api": "^1.5.0" },
-            "devDependencies": { "@tauri-apps/cli": "^1.5.0", "vite": "^5.0.0", "typescript": "^5.0.0" }
+          "Cargo.toml": {
+            "package": {"name": "{{projectNameKebab}}", "version": "0.1.0", "edition": "2021"},
+            "dependencies": {
+              "cudarc": "0.9.0",
+              "candle-core": "0.6.0",
+              "candle-nn": "0.6.0",
+              "candle-transformer": "0.6.0",
+              "candle-datasets": "0.6.0",
+              "serde": "1.0.193",
+              "serde_json": "1.0.108",
+              "tokio": { "version": "1.37.0", "features": ["full"] },
+              "clap": { "version": "4.5.4", "features": ["derive"] },
+              "tracing": "0.1.40",
+              "tracing-subscriber": "0.3.18",
+              "anyhow": "1.0.82"
+            },
+            "dev-dependencies": {
+              "criterion": "0.5.1"
+            }
           },
-          "src-tauri/Cargo.toml": "[package]\nname = \"{{projectNameKebab}}\"\nversion = \"0.1.0\"\ndescription = \"{{description}}\"\n\n[build-dependencies]\ntauri-build = { version = \"1.5\", features = [] }\n\n[dependencies]\ntauri = { version = \"1.5\", features = [\"api-all\"] }\nserde = { version = \"1.0\", features = [\"derive\"] }\ntokio = { version = \"1.0\", features = [\"full\"] }\n\n[[bin]]\nname = \"{{projectNameKebab}}\"\npath = \"src/main.rs\"",
-          "src-tauri/src/main.rs": "#![cfg_attr(not(debug_assertions), windows_subsystem = \"windows\")]\n\nuse tauri::Manager;\n\n#[tauri::command]\ngreet(name: &str) -> String {\n    format!(\"Hello, {}! You've been greeted from Rust!\", name)\n}\n\nfn main() {\n    tauri::Builder::default()\n        .invoke_handler(tauri::generate_handler![greet])\n        .setup(|app| {\n            #[cfg(debug_assertions)]\n            let window = app.get_window(\"main\").unwrap();\n            window.open_devtools();\n            Ok(())\n        })\n        .run(tauri::generate_context!())\n        .expect(\"error while running tauri application\");\n}",
-          "src/App.tsx": "import { invoke } from '@tauri-apps/api/tauri';\nimport { useState } from 'react';\n\nfunction App() {\n  const [greetMsg, setGreetMsg] = useState('');\n  const [name, setName] = useState('');\n  \n  async function greet() {\n    setGreetMsg(await invoke('greet', { name }));\n  }\n  \n  return (\n    <div className=\"container\">\n      <div className=\"row\">\n        <div>\n          <input\n            value={name}\n            onChange={(e) => setName(e.currentTarget.value)}\n            placeholder=\"Enter a name...\"\n          />\n          <button onClick={greet}>Greet</button>\n        </div>\n      </div>\n      <p>{greetMsg}</p>\n    </div>\n  );\n}\n\nexport default App;"
+          "src/main.rs": "use anyhow::Result;\nuse candle_core::{Device, Tensor};\nuse candle_nn::{Module, Var};\nuse clap::Parser;\nuse tracing::{info, error};\nuse tracing_subscriber;\n\nmod models;\nmod training;\nmod data;\nmod utils;\n\nuse models::{TransformerModel, ModelConfig};\nuse training::{Trainer, TrainingConfig};\n\n#[derive(Parser)]\nstruct Args {\n\t#[command(subcommand)]\n\tcommand: Commands,\n}\n\n#[derive(Subcommand)]\nenum Commands {\n\tTrain {\n\t\t#[arg(long, default_value = \"models/config.yaml\")]\n\t\tconfig: String,\n\t\t#[arg(long, default_value = \"cuda\")]\n\t\tdevice: String,\n\t},\n\tInfer {\n\t\t#[arg(long)]\n\t\tmodel: String,\n\t\t#[arg(long)]\n\t\tdevice: String,\n\t\t#[arg(long)]\n\t\tinput: String,\n\t},\n}\n\nfn main() -> Result<()> {\n\ttracing_subscriber::fmt().init();\n\n\tlet args = Args::parse();\n\n\tmatch args.command {\n\t\tCommands::Train { config, device } => {\n\t\t\ttrain(config, &device)?;\n\t\t}\n\t\tCommands::Infer { model, device, input } => {\n\t\t\tinfer(model, &device, input)?;\n\t\t}\n\t}\n\n\tOk(())\n}\n\nfn train(config_path: &str, device_str: &str) -> Result<()> {\n\tinfo!(\"🚀 Starting training on device: {}\", device_str);\n\n\tlet device = Device::cuda_if_available(0).unwrap_or(Device::Cpu);\n\tlet config = TrainingConfig::from_file(config_path)?;\n\n\tinfo!(\"📊 Loading dataset...\");\n\tlet dataset = data::load_dataset(&config.dataset_path)?;\n\n\tinfo!(\"🧠 Initializing model...\");\n\tlet model = TransformerModel::new(config.model_config, device)?;\n\n\tinfo!(\"🏋️ Starting training...\");\n\tlet mut trainer = Trainer::new(config.training_config);\n\ttrainer.train(model, dataset, device)?;\n\n\tinfo!(\"✅ Training completed!\");\n\tOk(())\n}\n\nfn infer(model_path: &str, device_str: &str, input: &str) -> Result<()> {\n\tlet device = Device::cuda_if_available(0).unwrap_or(Device::Cpu);\n\n\tinfo!(\"🔮 Loading model from: {}\", model_path);\n\tlet model = TransformerModel::load(model_path, device)?;\n\n\tinfo!(\"📝 Processing input: {}\", input);\n\tlet result = model.forward(&Tensor::from_vec(&[1.0, 2.0, 3.0]))?;\n\n\tprintln!(\"Result: {:?}\", result.to_vec());\n\tOk(())\n}"
         },
-        "directories": ["src", "src-tauri"],
-        "post_install": ["npm install", "npm run tauri dev", "git add .", "git commit -m \"Initial commit with Tauri scaffold\""]
+        "directories": ["src/models", "src/training", "src/data", "models", "logs", "configs"],
+        "post_install": ["cargo build --release", "mkdir -p models logs configs"]
+      },
+      "rust-finetuning": {
+        "name": "Rust Model Fine-Tuning",
+        "description": "Fine-tune pre-trained models with Rust, LoRA adapters, and memory optimization",
+        "tags": ["rust", "fine-tuning", "lora", "transformers", "optimization"],
+        "complexity": "expert",
+        "dependencies": ["rust", "cargo"],
+        "files": {
+          "Cargo.toml": {
+            "package": {"name": "{{projectNameKebab}}", "version": "0.1.0", "edition": "2021"},
+            "dependencies": {
+              "candle-core": "0.6.0",
+              "candle-transformers": "0.6.0",
+              "candle-nn": "0.6.0",
+              "hf-hub": "0.3.2",
+              "tokenizers": "0.15.2",
+              "serde": "1.0.193",
+              "tokio": { "version": "1.37.0", "features": ["full"] },
+              "clap": { "version": "4.5.4", "features": ["derive"] }
+            }
+          },
+          "src/main.rs": "use anyhow::Result;\nuse hf_hub::{Repo, RepoType};\nuse candle_core::{Device, Tensor};\nuse candle_transformers::models::bert::{BertModel, Config};\n\nmod finetuning;\nmod lora;\nmod data;\n\nuse finetuning::FineTuner;\n\nfn main() -> Result<()> {\n\tprintln!(\"🔧 Rust Model Fine-Tuning Framework\");\n\n\t// Load pre-trained model from HuggingFace\n\tlet (model, tokenizer) = load_pretrained(\"bert-base-uncased\")?;\n\n\t// Create fine-tuner with LoRA support\n\tlet mut finetuner = FineTuner::new(model)?;\n\tfinetuner.add_lora_layer(\"encoder.layer.*\", 8)?;\n\n\t// Load training data\n\tlet dataset = data::load_classification_data(\"data/train.json\")?;\n\n\t// Start fine-tuning\n\tprintln!(\"🏋️ Starting fine-tuning...\");\n\tlet trained_model = finetuner.fine_tune(\n\t\t&dataset,\n\t\tepochs: 3,\n\t\tbatch_size: 8,\n\t\tlearning_rate: 2e-5,\n\t)?;\n\n\t// Save fine-tuned model\n\ttrained_model.save(\"models/fine-tuned-bert.safetensors\")?;\n\tprintln!(\"✅ Fine-tuning completed!\");\n\n\tOk(())\n}\n\nfn load_pretrained(model_id: &str) -> Result<(BertModel, tokenizers::Tokenizer)> {\n\tlet api = hf_hub::HubApi::new().with_token(\"YOUR_HF_TOKEN\");\n\tlet repo = api.model(model_id).unwrap();\n\t\n\tlet (config, tokenizer) = if let Some(config_file) = repo.get(\"config.json\")? {\n\t\tlet config: Config = serde_json::from_str(&config_file)?;\n\t\tlet model_files = repo.siblings()?;\n\t\tlet model_file = model_files\n\t\t\t.iter()\n\t\t\t.find(|f| f.name().contains(\"model.safetensors\"))\n\t\t\t.unwrap();\n\n\t\tlet weights = model_file.download()?;\n\t\tlet model = BertModel::load(&config, &weights)?;\n\t\t\n\t\t(config, tokenizer)\n\t} else {\n\t\t// Download from cache if available\n\t\ttodo!(\"Implement model loading from HuggingFace cache\");\n\t\tunimplemented!()\n\t};\n\n\tOk((model, tokenizer))\n}"
+        },
+        "directories": ["src/finetuning", "src/lora", "src/data", "models/base", "models/fine-tuned", "data"],
+        "post_install": ["cargo build --release", "mkdir -p models/base models/fine-tuned data"]
+      },
+      "rust-xl-embeddings": {
+        "name": "Rust XL Embeddings Engine",
+        "description": "High-performance embeddings engine with vector search, quantization, and batch processing",
+        "tags": ["rust", "embeddings", "vector-search", "quantization", "nlp"],
+        "complexity": "expert",
+        "dependencies": ["rust", "cargo"],
+        "files": {
+          "Cargo.toml": {
+            "package": {"name": "{{projectNameKebab}}", "version": "0.1.0", "edition": "2021"},
+            "dependencies": {
+              "candle-core": "0.6.0",
+              "candle-nn": "0.6.0",
+              "half": "2.4.1",
+              "memmap2": "0.9.4",
+              "serde": "1.0.193",
+              "serde_json": "1.0.108",
+              "rayon": "1.9.0",
+              "parking_lot": "0.12.1",
+              "bincode": "1.3.3",
+              "tokio": { "version": "1.37.0", "features": ["full"] }
+            }
+          },
+          "src/main.rs": "use anyhow::Result;\nuse std::collections::HashMap;\nuse rayon::prelude::*;\n\nmod embeddings;\nmod models;\nmod quantization;\nmod search;\nmod storage;\n\nuse embeddings::{EmbeddingModel, EmbeddingConfig};\nuse search::{VectorSearch, SearchResult};\nuse storage::VectorStore;\n\nfn main() -> Result<()> {\n\tprintln!(\"🧠 Rust XL Embeddings Engine\");\n\n\t// Initialize embedding model\n\tlet config = EmbeddingConfig {\n\t\tmodel_name: \"all-MiniLM-L6-v2\".to_string(),\n\t\tmodel_type: \"sentence-transformers\".to_string(),\n\t\tbatch_size: 32,\n\t\tmax_length: 512,\n\t\tdimension: 384,\n\t};\n\n\tlet mut model = EmbeddingModel::new(config)?;\n\n\t// Load documents\n\tlet documents = load_documents(\"data/documents/\")?;\n\tprintln!(\"📚 Loaded {} documents\", documents.len());\n\n\t// Generate embeddings in batches\n\tprintln!(\"⚡ Generating embeddings...\");\n\tlet embeddings: Vec<Vec<f32>> = documents\n\t\t.par_chunks(config.batch_size)\n\t\t.map(|batch| -> Result<Vec<f32>> {\n\t\t\tmodel.embed_batch(batch)\n\t\t})\n\t\t.collect::<Result<Vec<_>, _>>()?;\n\n\t// Flatten embeddings\n\tlet embeddings: Vec<f32> = embeddings.into_iter().flatten().collect();\n\n\t// Create vector store with HNSW indexing\n\tlet mut store = VectorStore::new(\"data/vector-store/\")?;\n\tstore.create_index(embeddings.len(), config.dimension)?;\n\n\t// Store embeddings with metadata\n\tfor (i, (doc, embedding)) in documents.iter().zip(embeddings.chunks(config.dimension)) {\n\t\tstore.store(i, doc.id.clone(), embedding.to_vec(), doc.metadata.clone())?;\n\t}\n\n\t// Initialize search engine\n\tlet search = VectorSearch::new(store)?;\n\n\t// Perform similarity search\n\tlet query = \"machine learning with Rust\";\n\tlet query_embedding = model.embed(&[query])?;\n\n\tlet results: Vec<SearchResult> = search.search(&query_embedding, 10)?;\n\n\tprintln!(\"🔍 Search results for '{}':\", query);\n\tfor (i, result) in results.iter().enumerate() {\n\t\tprintln!(\"  {}. {} (score: {:.4})\", i + 1, result.title, result.score);\n\t}\n\n\tOk(())\n}\n\nfn load_documents(dir: &str) -> Result<Vec<Document>> {\n\tuse std::fs;\n\tuse serde::Deserialize;\n\n\t#[derive(Deserialize)]\n\tstruct Document {\n\t\tid: String,\n\t\ttitle: String,\n\t\tcontent: String,\n\t\tmetadata: HashMap<String, String>,\n\t}\n\n\tlet mut documents = Vec::new();\n\n\tfor entry in fs::read_dir(dir)? {\n\t\tlet entry = entry?;\n\t\tif entry.file_type()?.is_file() && entry.path().extension() == \"json\" {\n\t\t\tlet content = fs::read_to_string(entry.path())?;\n\t\t\tlet doc: Document = serde_json::from_str(&content)?;\n\t\t\tdocuments.push(doc);\n\t\t}\n\t}\n\n\tOk(documents)\n}\n\nstruct Document {\n\tid: String,\n\ttitle: String,\n\tcontent: String,\n\tmetadata: HashMap<String, String>,\n}"
+        },
+        "directories": ["src/embeddings", "src/models", "src/quantization", "src/search", "src/storage", "data/documents", "data/vector-store", "models/embeddings"],
+        "post_install": ["cargo build --release", "mkdir -p data/documents data/vector-store models/embeddings"]
+      }
+    },
+    "api-client": {
+      "gofastapi-client": {
+        "name": "Go API Client Generator",
+        "description": "Generate production-ready Go clients from OpenAPI/GraphQL specifications with authentication support",
+        "tags": ["go", "api", "client", "generation", "openapi", "graphql"],
+        "complexity": "expert",
+        "dependencies": ["go"]
       }
     }
   }
