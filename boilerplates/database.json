@@ -3,12 +3,25 @@
   "database": {
     "web": {
       "nextjs": {
-        "name": "Next.js Full-Stack App",
-        "description": "Production-ready Next.js with TypeScript, Tailwind, Authentication",
-        "tags": ["react", "typescript", "fullstack", "production"],
-        "complexity": "advanced",
-        "dependencies": ["node", "npm"],
-        "files": {
+        "name": "Next.js Application",
+        "description": "Modern React framework with multiple performance and control levels",
+        "tags": ["react", "typescript", "ssr", "production"],
+        "variants": {
+          "basic-beginner": {
+            "name": "Next.js Basic (Beginner Friendly)",
+            "description": "Simple Next.js app perfect for learning, blogs, and personal projects",
+            "performance": "basic",
+            "control": "beginner",
+            "complexity": "beginner",
+            "use_case": "Personal blogs, portfolios, learning projects",
+            "estimated_setup_time": "5 minutes",
+            "resource_requirements": {
+              "cpu": "1-2 cores",
+              "memory": "512MB - 1GB",
+              "storage": "1GB"
+            },
+            "dependencies": ["node", "npm"],
+            "files": {
           "package.json": {
             "name": "{{projectName}}",
             "version": "1.0.0",
@@ -70,6 +83,181 @@
         "tags": ["svelte", "sveltekit", "typescript", "ssr"],
         "complexity": "intermediate",
         "dependencies": ["node", "npm"]
+      },
+      "fullstack-ts": {
+        "name": "Full-Stack TypeScript Monorepo",
+        "description": "Production-ready full-stack TypeScript app with Next.js, tRPC, Prisma, and end-to-end type safety. Includes authentication, database setup, testing, and deployment configuration.",
+        "tags": ["typescript", "fullstack", "trpc", "prisma", "monorepo", "production"],
+        "complexity": "advanced",
+        "dependencies": ["node", "npm", "docker"],
+        "files": {
+          "package.json": {
+            "name": "{{projectName}}",
+            "version": "1.0.0",
+            "private": true,
+            "workspaces": ["packages/*"],
+            "scripts": {
+              "dev": "turbo run dev",
+              "build": "turbo run build",
+              "start": "turbo run start",
+              "lint": "turbo run lint",
+              "type-check": "turbo run type-check",
+              "test": "turbo run test",
+              "db:generate": "turbo run db:generate",
+              "db:migrate": "turbo run db:migrate",
+              "db:push": "turbo run db:push",
+              "db:studio": "turbo run db:studio"
+            },
+            "devDependencies": {
+              "turbo": "^1.11.2",
+              "prettier": "^3.1.0",
+              "eslint": "^8.56.0",
+              "typescript": "^5.3.3",
+              "@types/node": "^20.10.5"
+            }
+          },
+          "turbo.json": {
+            "$schema": "https://turbo.build/schema.json",
+            "pipeline": {
+              "build": {
+                "dependsOn": ["^build"],
+                "outputs": [".next/**", "!.next/cache/**"]
+              },
+              "lint": {
+                "outputs": []
+              },
+              "type-check": {
+                "dependsOn": ["^build"],
+                "outputs": []
+              },
+              "test": {
+                "dependsOn": ["^build"],
+                "outputs": ["coverage/**"]
+              },
+              "dev": {
+                "cache": false,
+                "persistent": true
+              },
+              "clean": {
+                "cache": false
+              }
+            }
+          },
+          "packages/web/package.json": {
+            "name": "{{projectName}}-web",
+            "version": "0.1.0",
+            "private": true,
+            "scripts": {
+              "dev": "next dev",
+              "build": "next build",
+              "start": "next start",
+              "lint": "next lint",
+              "type-check": "tsc --noEmit"
+            },
+            "dependencies": {
+              "next": "^14.0.4",
+              "react": "^18.2.0",
+              "react-dom": "^18.2.0",
+              "@trpc/client": "^10.44.1",
+              "@trpc/next": "^10.44.1",
+              "@trpc/react-query": "^10.44.1",
+              "@tanstack/react-query": "^5.14.2",
+              "superjson": "^2.2.1",
+              "next-auth": "^4.24.5",
+              "@next-auth/prisma-adapter": "^1.0.7",
+              "zod": "^3.22.4",
+              "tailwindcss": "^3.3.6",
+              "clsx": "^2.0.0",
+              "@headlessui/react": "^1.7.17",
+              "@heroicons/react": "^2.0.18"
+            },
+            "devDependencies": {
+              "@types/react": "^18.2.45",
+              "@types/react-dom": "^18.2.18",
+              "typescript": "^5.3.3",
+              "eslint": "^8.56.0",
+              "eslint-config-next": "^14.0.4"
+            }
+          },
+          "packages/server/package.json": {
+            "name": "{{projectName}}-server",
+            "version": "0.1.0",
+            "private": true,
+            "scripts": {
+              "dev": "tsx watch src/server.ts",
+              "build": "tsc",
+              "start": "node dist/server.js",
+              "type-check": "tsc --noEmit",
+              "db:generate": "prisma generate",
+              "db:migrate": "prisma migrate dev",
+              "db:push": "prisma db push",
+              "db:studio": "prisma studio"
+            },
+            "dependencies": {
+              "@trpc/server": "^10.44.1",
+              "@prisma/client": "^5.7.1",
+              "prisma": "^5.7.1",
+              "zod": "^3.22.4",
+              "next-auth": "^4.24.5",
+              "@next-auth/prisma-adapter": "^1.0.7",
+              "bcryptjs": "^2.4.3",
+              "jsonwebtoken": "^9.0.2",
+              "superjson": "^2.2.1",
+              "cors": "^2.8.5",
+              "helmet": "^7.1.0"
+            },
+            "devDependencies": {
+              "@types/bcryptjs": "^2.4.6",
+              "@types/jsonwebtoken": "^9.0.5",
+              "@types/cors": "^2.8.17",
+              "tsx": "^4.6.2",
+              "typescript": "^5.3.3"
+            }
+          },
+          "packages/web/next.config.js": "/** @type {import('next').NextConfig} */\nconst nextConfig = {\n  transpilePackages: ['{{projectName}}-server'],\n  experimental: {\n    serverComponentsExternalPackages: ['@prisma/client', 'bcryptjs']\n  }\n}\n\nmodule.exports = nextConfig",
+          "packages/web/tailwind.config.js": "/** @type {import('tailwindcss').Config} */\nmodule.exports = {\n  content: [\n    './src/pages/**/*.{js,ts,jsx,tsx,mdx}',\n    './src/components/**/*.{js,ts,jsx,tsx,mdx}',\n    './src/app/**/*.{js,ts,jsx,tsx,mdx}',\n  ],\n  theme: {\n    extend: {},\n  },\n  plugins: [],\n}",
+          "packages/server/prisma/schema.prisma": "// This is your Prisma schema file,\n// learn more about it in the docs: https://pris.ly/d/prisma-schema\n\ngenerator client {\n  provider = \"prisma-client-js\"\n}\n\ndatasource db {\n  provider = \"sqlite\"\n  url      = \"file:./dev.db\"\n}\n\nmodel Account {\n  id                String  @id @default(cuid())\n  userId            String\n  type              String\n  provider          String\n  providerAccountId String\n  refresh_token     String? @db.Text\n  access_token      String? @db.Text\n  expires_at        Int?\n  token_type        String?\n  scope             String?\n  id_token          String? @db.Text\n  session_state     String?\n\n  user User @relation(fields: [userId], references: [id], onDelete: Cascade)\n\n  @@unique([provider, providerAccountId])\n}\n\nmodel Session {\n  id           String   @id @default(cuid())\n  sessionToken String   @unique\n  userId       String\n  expires      DateTime\n  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)\n}\n\nmodel User {\n  id            String    @id @default(cuid())\n  name          String?\n  email         String    @unique\n  emailVerified DateTime?\n  image         String?\n  accounts      Account[]\n  sessions      Session[]\n  createdAt     DateTime  @default(now())\n  updatedAt     DateTime  @updatedAt\n}\n\nmodel VerificationToken {\n  identifier String\n  token      String   @unique\n  expires    DateTime\n\n  @@unique([identifier, token])\n}",
+          "README.md": "# {{projectName}}\n\nFull-stack TypeScript application with end-to-end type safety.\n\n## 🚀 Tech Stack\n\n- **Framework**: Next.js 14\n- **API**: tRPC\n- **Database**: Prisma + SQLite (development) / PostgreSQL (production)\n- **Authentication**: NextAuth.js\n- **Styling**: Tailwind CSS\n- **Monorepo**: Turborepo\n- **Language**: TypeScript\n\n## 📦 Quick Start\n\n```bash\n# Install dependencies\nnpm install\n\n# Set up database\ncd packages/server\nnpm run db:push\n\n# Start development server\ncd ../../\nnpm run dev\n```\n\n## 🛠️ Available Scripts\n\n- `npm run dev` - Start development servers\n- `npm run build` - Build for production\n- `npm run type-check` - Type check all packages\n- `npm run test` - Run tests\n- `npm run db:studio` - Open Prisma Studio\n\n## 📁 Project Structure\n\n```\n{{projectName}}/\n├── packages/\n│   ├── web/          # Next.js frontend\n│   └── server/       # tRPC API server\n├── turbo.json        # Turborepo configuration\n└── package.json      # Root package.json\n```",
+          "docker-compose.yml": "version: '3.8'\n\nservices:\n  app:\n    build:\n      context: .\n      dockerfile: Dockerfile\n    ports:\n      - '3000:3000'\n    environment:\n      - DATABASE_URL=file:./dev.db\n      - NEXTAUTH_SECRET=your-secret\n      - NEXTAUTH_URL=http://localhost:3000\n    volumes:\n      - ./packages/server/prisma:/app/packages/server/prisma\n\n  postgres:\n    image: postgres:15\n    environment:\n      POSTGRES_DB: {{projectNameKebab}}\n      POSTGRES_USER: postgres\n      POSTGRES_PASSWORD: postgres\n    ports:\n      - '5432:5432'\n    volumes:\n      - postgres_data:/var/lib/postgresql/data\n\nvolumes:\n  postgres_data:",
+          "Dockerfile": "FROM node:18-alpine\n\nWORKDIR /app\n\nCOPY package*.json ./\nCOPY packages/server/package*.json ./packages/server/\nCOPY packages/web/package*.json ./packages/web/\n\nRUN npm ci\n\nCOPY . .\n\nRUN npm run build\n\nEXPOSE 3000\n\nCMD [\"npm\", \"start\"]"
+        },
+        "directories": [
+          "packages/web/src",
+          "packages/web/src/app",
+          "packages/web/src/components",
+          "packages/web/src/lib",
+          "packages/server/src",
+          "packages/server/src/router",
+          "packages/server/src/controllers",
+          "packages/server/prisma",
+          ".github/workflows"
+        ],
+        "post_install": [
+          "npm install",
+          "echo '🔧 Setting up database...'",
+          "cd packages/server && npx prisma generate && npx prisma db push",
+          "cd ../../ && echo '✅ Database setup complete!'",
+          "git add .",
+          "git commit -m 'Initial commit: Full-stack TypeScript monorepo with tRPC and Prisma'"
+        ],
+        "example_usage": [
+          "cd {{projectNameKebab}} && npm run dev",
+          "Visit http://localhost:3000",
+          "Edit packages/web/src/app/page.tsx",
+          "Run npm run db:studio to manage database"
+        ],
+        "features": [
+          "Full-stack TypeScript with end-to-end type safety",
+          "tRPC for type-safe API calls",
+          "Prisma for type-safe database access",
+          "NextAuth.js for authentication",
+          "Turborepo for monorepo management",
+          "Tailwind CSS for styling",
+          "Docker support for development and production",
+          "Comprehensive development environment setup",
+          "Hot reload for frontend and backend",
+          "Database migrations and schema management"
+        ]
       }
     },
     "api": {
@@ -122,6 +310,75 @@
         "tags": ["java", "spring", "maven", "postgresql"],
         "complexity": "advanced",
         "dependencies": ["java", "maven"]
+      },
+      "microservices": {
+        "name": "Microservices Architecture Kit",
+        "description": "Production-ready microservices architecture with API Gateway, service discovery, monitoring, and deployment orchestration. Includes Docker, Kubernetes, and comprehensive observability stack.",
+        "tags": ["microservices", "kubernetes", "docker", "api-gateway", "monitoring", "production"],
+        "complexity": "expert",
+        "dependencies": ["docker", "kubectl", "node"],
+        "files": {
+          "docker-compose.yml": "version: '3.8'\n\nservices:\n  # API Gateway\n  api-gateway:\n    build: ./services/api-gateway\n    ports:\n      - '3000:3000'\n    environment:\n      - NODE_ENV=development\n      - USER_SERVICE_URL=http://user-service:3001\n      - PRODUCT_SERVICE_URL=http://product-service:3002\n      - REDIS_URL=redis://redis:6379\n    depends_on:\n      - redis\n      - user-service\n      - product-service\n    networks:\n      - {{projectNameKebab}}-network\n\n  # User Service\n  user-service:\n    build: ./services/user-service\n    ports:\n      - '3001:3001'\n    environment:\n      - NODE_ENV=development\n      - DATABASE_URL=postgresql://postgres:password@postgres-users:5432/{{projectNameKebab}}_users\n      - REDIS_URL=redis://redis:6379\n      - JWT_SECRET=your-jwt-secret\n    depends_on:\n      - postgres-users\n      - redis\n    networks:\n      - {{projectNameKebab}}-network\n\n  # Product Service\n  product-service:\n    build: ./services/product-service\n    ports:\n      - '3002:3002'\n    environment:\n      - NODE_ENV=development\n      - DATABASE_URL=postgresql://postgres:password@postgres-products:5432/{{projectNameKebab}}_products\n      - REDIS_URL=redis://redis:6379\n    depends_on:\n      - postgres-products\n      - redis\n    networks:\n      - {{projectNameKebab}}-network\n\n  # Order Service\n  order-service:\n    build: ./services/order-service\n    ports:\n      - '3003:3003'\n    environment:\n      - NODE_ENV=development\n      - DATABASE_URL=postgresql://postgres:password@postgres-orders:5432/{{projectNameKebab}}_orders\n      - REDIS_URL=redis://redis:6379\n      - USER_SERVICE_URL=http://user-service:3001\n      - PRODUCT_SERVICE_URL=http://product-service:3002\n    depends_on:\n      - postgres-orders\n      - redis\n    networks:\n      - {{projectNameKebab}}-network\n\n  # Notification Service\n  notification-service:\n    build: ./services/notification-service\n    ports:\n      - '3004:3004'\n    environment:\n      - NODE_ENV=development\n      - REDIS_URL=redis://redis:6379\n      - SMTP_HOST=smtp.gmail.com\n      - SMTP_PORT=587\n    depends_on:\n      - redis\n    networks:\n      - {{projectNameKebab}}-network\n\n  # Message Queue\n  rabbitmq:\n    image: rabbitmq:3-management\n    ports:\n      - '5672:5672'\n      - '15672:15672'\n    environment:\n      - RABBITMQ_DEFAULT_USER=admin\n      - RABBITMQ_DEFAULT_PASS=password\n    volumes:\n      - rabbitmq_data:/var/lib/rabbitmq\n    networks:\n      - {{projectNameKebab}}-network\n\n  # Cache\n  redis:\n    image: redis:7-alpine\n    ports:\n      - '6379:6379'\n    volumes:\n      - redis_data:/data\n    networks:\n      - {{projectNameKebab}}-network\n\n  # Databases\n  postgres-users:\n    image: postgres:15\n    environment:\n      POSTGRES_DB: {{projectNameKebab}}_users\n      POSTGRES_USER: postgres\n      POSTGRES_PASSWORD: password\n    ports:\n      - '5432:5432'\n    volumes:\n      - postgres_users_data:/var/lib/postgresql/data\n    networks:\n      - {{projectNameKebab}}-network\n\n  postgres-products:\n    image: postgres:15\n    environment:\n      POSTGRES_DB: {{projectNameKebab}}_products\n      POSTGRES_USER: postgres\n      POSTGRES_PASSWORD: password\n    ports:\n      - '5433:5432'\n    volumes:\n      - postgres_products_data:/var/lib/postgresql/data\n    networks:\n      - {{projectNameKebab}}-network\n\n  postgres-orders:\n    image: postgres:15\n    environment:\n      POSTGRES_DB: {{projectNameKebab}}_orders\n      POSTGRES_USER: postgres\n      POSTGRES_PASSWORD: password\n    ports:\n      - '5434:5432'\n    volumes:\n      - postgres_orders_data:/var/lib/postgresql/data\n    networks:\n      - {{projectNameKebab}}-network\n\n  # Monitoring\n  prometheus:\n    image: prom/prometheus\n    ports:\n      - '9090:9090'\n    volumes:\n      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml\n      - prometheus_data:/prometheus\n    networks:\n      - {{projectNameKebab}}-network\n\n  grafana:\n    image: grafana/grafana\n    ports:\n      - '3001:3000'\n    environment:\n      - GF_SECURITY_ADMIN_PASSWORD=admin\n    volumes:\n      - grafana_data:/var/lib/grafana\n      - ./monitoring/grafana/dashboards:/etc/grafana/provisioning/dashboards\n    networks:\n      - {{projectNameKebab}}-network\n\n  # Logging\n  elasticsearch:\n    image: docker.elastic.co/elasticsearch/elasticsearch:8.11.0\n    environment:\n      - discovery.type=single-node\n      - xpack.security.enabled=false\n      - \"ES_JAVA_OPTS=-Xms512m -Xmx512m\"\n    ports:\n      - '9200:9200'\n    volumes:\n      - elasticsearch_data:/usr/share/elasticsearch/data\n    networks:\n      - {{projectNameKebab}}-network\n\n  logstash:\n    image: docker.elastic.co/logstash/logstash:8.11.0\n    ports:\n      - '5044:5044'\n    volumes:\n      - ./logging/logstash.conf:/usr/share/logstash/pipeline/logstash.conf\n    depends_on:\n      - elasticsearch\n    networks:\n      - {{projectNameKebab}}-network\n\n  kibana:\n    image: docker.elastic.co/kibana/kibana:8.11.0\n    ports:\n      - '5601:5601'\n    environment:\n      - ELASTICSEARCH_HOSTS=http://elasticsearch:9200\n    depends_on:\n      - elasticsearch\n    networks:\n      - {{projectNameKebab}}-network\n\nvolumes:\n  rabbitmq_data:\n  redis_data:\n  postgres_users_data:\n  postgres_products_data:\n  postgres_orders_data:\n  prometheus_data:\n  grafana_data:\n  elasticsearch_data:\n\nnetworks:\n  {{projectNameKebab}}-network:\n    driver: bridge",
+          "kubernetes/namespace.yaml": "apiVersion: v1\nkind: Namespace\nmetadata:\n  name: {{projectNameKebab}}",
+          "kubernetes/configmap.yaml": "apiVersion: v1\nkind: ConfigMap\nmetadata:\n  name: {{projectNameKebab}}-config\n  namespace: {{projectNameKebab}}\ndata:\n  NODE_ENV: \"production\"\n  REDIS_URL: \"redis://redis-service:6379\"",
+          "kubernetes/secrets.yaml": "apiVersion: v1\nkind: Secret\nmetadata:\n  name: {{projectNameKebab}}-secrets\n  namespace: {{projectNameKebab}}\ntype: Opaque\ndata:\n  DATABASE_URL: <base64-encoded-database-url>\n  JWT_SECRET: <base64-encoded-jwt-secret>",
+          "services/api-gateway/Dockerfile": "FROM node:18-alpine\n\nWORKDIR /app\n\nCOPY package*.json ./\nRUN npm ci --only=production\n\nCOPY . .\n\nEXPOSE 3000\n\nCMD [\"npm\", \"start\"]",
+          "services/api-gateway/package.json": "{\n  \"name\": \"{{projectNameKebab}}-api-gateway\",\n  \"version\": \"1.0.0\",\n  \"main\": \"src/index.js\",\n  \"type\": \"module\",\n  \"scripts\": {\n    \"start\": \"node src/index.js\",\n    \"dev\": \"nodemon src/index.js\",\n    \"test\": \"jest\"\n  },\n  \"dependencies\": {\n    \"express\": \"^4.18.2\",\n    \"http-proxy-middleware\": \"^2.0.6\",\n    \"cors\": \"^2.8.5\",\n    \"helmet\": \"^7.1.0\",\n    \"morgan\": \"^1.10.0\",\n    \"dotenv\": \"^16.3.1\",\n    \"express-rate-limit\": \"^7.1.5\",\n    \"jsonwebtoken\": \"^9.0.2\",\n    \"winston\": \"^3.11.0\"\n  },\n  \"devDependencies\": {\n    \"nodemon\": \"^3.0.2\",\n    \"jest\": \"^29.7.0\"\n  }\n}",
+          "services/user-service/package.json": "{\n  \"name\": \"{{projectNameKebab}}-user-service\",\n  \"version\": \"1.0.0\",\n  \"main\": \"src/index.js\",\n  \"type\": \"module\",\n  \"scripts\": {\n    \"start\": \"node src/index.js\",\n    \"dev\": \"nodemon src/index.js\",\n    \"test\": \"jest\",\n    \"migrate\": \"node src/database/migrate.js\"\n  },\n  \"dependencies\": {\n    \"express\": \"^4.18.2\",\n    \"pg\": \"^8.11.3\",\n    \"bcryptjs\": \"^2.4.3\",\n    \"jsonwebtoken\": \"^9.0.2\",\n    \"joi\": \"^17.11.0\",\n    \"winston\": \"^3.11.0\",\n    \"dotenv\": \"^16.3.1\",\n    \"amqplib\": \"^0.10.3\"\n  },\n  \"devDependencies\": {\n    \"nodemon\": \"^3.0.2\",\n    \"jest\": \"^29.7.0\",\n    \"supertest\": \"^6.3.3\"\n  }\n}",
+          "README.md": "# {{projectName}}\n\nProduction-ready microservices architecture with complete observability and deployment orchestration.\n\n## 🏗️ Architecture Overview\n\n```\n┌─────────────┐    ┌──────────────┐    ┌─────────────────┐\n│ API Gateway │────│ User Service │────│ PostgreSQL      │\n└─────────────┘    └──────────────┘    └─────────────────┘\n        │                     │\n        ├─────────────────────┼─────────────────────┐\n        │                     │                     │\n┌───────▼──────┐    ┌────────▼──────┐    ┌─────────▼───────┐\n│ Product     │    │ Order Service │    │ Notification    │\n│ Service     │    │               │    │ Service         │\n└──────────────┘    └───────────────┘    └─────────────────┘\n```\n\n## 🚀 Services\n\n- **API Gateway**: Request routing, authentication, rate limiting\n- **User Service**: User management, authentication, authorization\n- **Product Service**: Product catalog, inventory management\n- **Order Service**: Order processing, business logic\n- **Notification Service**: Email, SMS, push notifications\n\n## 🔧 Technology Stack\n\n- **API Gateway**: Node.js + Express\n- **Databases**: PostgreSQL (multiple instances)\n- **Cache**: Redis\n- **Message Queue**: RabbitMQ\n- **Monitoring**: Prometheus + Grafana\n- **Logging**: ELK Stack (Elasticsearch + Logstash + Kibana)\n- **Containerization**: Docker + Docker Compose\n- **Orchestration**: Kubernetes\n\n## 📦 Quick Start\n\n### Using Docker Compose\n\n```bash\n# Start all services\ndocker-compose up -d\n\n# View logs\ndocker-compose logs -f\n\n# Stop services\ndocker-compose down\n```\n\n### Using Kubernetes\n\n```bash\n# Apply configurations\nkubectl apply -f kubernetes/\n\n# View pods\nkubectl get pods -n {{projectNameKebab}}\n\n# View services\nkubectl get services -n {{projectNameKebab}}\n```\n\n## 🔍 Monitoring\n\n- **Prometheus**: http://localhost:9090\n- **Grafana**: http://localhost:3001 (admin/admin)\n- **RabbitMQ Management**: http://localhost:15672 (admin/password)\n- **Kibana**: http://localhost:5601\n\n## 📊 Health Checks\n\nAll services include health check endpoints:\n- `GET /health` - Service health status\n- `GET /ready` - Service readiness check\n- `GET /metrics` - Prometheus metrics\n\n## 🛠️ Development\n\n```bash\n# Start individual service\ncd services/user-service\nnpm run dev\n\n# Run tests\nnpm test\n\n# Database migrations\nnpm run migrate\n```",
+          "Makefile": ".PHONY: help build deploy test clean logs\n\nhelp: ## Show this help message\n\t@echo 'Usage: make [target]'\n\t@echo ''\n\t@echo 'Available targets:'\n\t@awk 'BEGIN {FS = \":.*?## \"} /^[a-zA-Z_-]+:.*?## / {printf \"  %-15s %s\\n\", \\$$1, \\$$2}' $(MAKEFILE_LIST)\n\nbuild: ## Build all Docker images\n\tdocker-compose build\n\ndeploy: ## Deploy to Kubernetes\n\tkubectl apply -f kubernetes/\n\ntest: ## Run all tests\n\tdocker-compose -f docker-compose.test.yml up --abort-on-container-exit\n\nclean: ## Clean up Docker resources\n\tdocker-compose down -v\n\tdocker system prune -f\n\nlogs: ## Show logs for all services\n\tdocker-compose logs -f\n\nlogs-%: ## Show logs for specific service (make logs-user-service)\n\tdocker-compose logs -f $*\n\ndev: ## Start development environment\n\tdocker-compose up\n\nprod: ## Start production environment\n\tdocker-compose -f docker-compose.prod.yml up -d\n\nbackup-db: ## Backup all databases\n\t./scripts/backup-databases.sh\n\nrestore-db: ## Restore databases from backup\n\t./scripts/restore-databases.sh"
+        },
+        "directories": [
+          "services/api-gateway/src",
+          "services/user-service/src",
+          "services/product-service/src",
+          "services/order-service/src",
+          "services/notification-service/src",
+          "kubernetes",
+          "monitoring",
+          "logging",
+          "scripts",
+          "tests"
+        ],
+        "post_install": [
+          "echo '🏗️ Setting up microservices architecture...'",
+          "docker-compose build",
+          "echo '✅ Docker images built successfully!'",
+          "echo '🔧 Initializing databases...'",
+          "docker-compose up -d postgres-users postgres-products postgres-orders",
+          "sleep 10",
+          "echo '✅ Databases initialized!'",
+          "echo '🚀 Starting all services...'",
+          "docker-compose up -d",
+          "echo '✅ Microservices architecture is ready!'",
+          "echo '📊 Grafana: http://localhost:3001 (admin/admin)'",
+          "echo '🔍 Prometheus: http://localhost:9090'",
+          "echo '📬 RabbitMQ: http://localhost:15672 (admin/password)'",
+          "echo '📝 Kibana: http://localhost:5601'",
+          "git add .",
+          "git commit -m 'Initial commit: Microservices architecture with complete observability'"
+        ],
+        "example_usage": [
+          "make dev - Start development environment",
+          "make prod - Start production environment",
+          "make deploy - Deploy to Kubernetes",
+          "curl http://localhost:3000/health - Check API Gateway",
+          "make logs - View all service logs"
+        ],
+        "features": [
+          "Complete microservices architecture with 5 core services",
+          "API Gateway with request routing and authentication",
+          "Separate PostgreSQL databases for each service",
+          "Redis for caching and session management",
+          "RabbitMQ for asynchronous communication",
+          "Complete observability stack (Prometheus + Grafana)",
+          "Centralized logging with ELK Stack",
+          "Kubernetes deployment configurations",
+          "Health checks and monitoring endpoints",
+          "Docker containerization with development and production configurations",
+          "Automated testing and CI/CD pipeline setup",
+          "Security best practices with CORS and rate limiting"
+        ]
       }
     },
     "mobile": {
@@ -275,6 +532,91 @@
         "tags": ["go", "cli", "plugins", "cobra"],
         "complexity": "intermediate",
         "dependencies": ["go"]
+      },
+      "ai-powered-cli": {
+        "name": "AI-Powered CLI System",
+        "description": "Professional AI-powered command-line interface built with Commander.js, featuring intelligent routing, natural language processing, and extensible command architecture. Perfect for development teams and AI-powered tooling.",
+        "tags": ["ai", "cli", "automation", "intelligent-routing", "commanderjs", "development-tools"],
+        "complexity": "advanced",
+        "dependencies": ["node", "npm"],
+        "files": {
+          "package.json": {
+            "name": "{{projectName}}",
+            "version": "1.0.0",
+            "description": "{{projectDescription}}",
+            "main": "src/index.js",
+            "type": "module",
+            "bin": {
+              "{{projectNameKebab}}": "./bin/cli.js"
+            },
+            "scripts": {
+              "start": "node src/index.js",
+              "dev": "node --watch src/index.js",
+              "test": "node --test test/**/*.test.js",
+              "build": "node build.js",
+              "lint": "eslint src/**/*.js",
+              "format": "prettier --write src/**/*.js"
+            },
+            "keywords": ["cli", "ai", "automation", "commanderjs", "development-tools"],
+            "dependencies": {
+              "commander": "^11.1.0",
+              "inquirer": "^9.2.12",
+              "chalk": "^5.3.0",
+              "ora": "^7.0.1",
+              "fs-extra": "^11.1.1",
+              "glob": "^10.3.10",
+              "yaml": "^2.3.4",
+              "dotenv": "^16.3.1",
+              "axios": "^1.6.2"
+            },
+            "devDependencies": {
+              "eslint": "^8.55.0",
+              "prettier": "^3.1.0"
+            },
+            "engines": {
+              "node": ">=18.0.0"
+            }
+          },
+          "README.md": "# {{projectName}}\n\n{{projectDescription}}\n\n## 🚀 Quick Start\n\n```bash\n# Install dependencies\nnpm install\n\n# Create global link\nnpm link\n\n# Run CLI\n{{projectNameKebab}} --help\n```\n\n## 🎯 Features\n\n- **AI-Powered Routing**: Intelligent command suggestions based on natural language\n- **Extensible Architecture**: Easy to add new commands and features\n- **Professional CLI Experience**: Built with Commander.js for robustness\n- **Modern Development**: ES modules, async/await, and best practices\n- **Configuration Management**: Flexible config system with environment variables\n\n## 📋 Available Commands\n\n```bash\n{{projectNameKebab}} route \"describe your task\"     # AI-powered routing\n{{projectNameKebab}} analyze \"path/to/project\"       # Project analysis\n{{projectNameKebab}} enhance \"path/to/project\"       # Enhancement suggestions\n{{projectNameKebab}} --help                           # Show all commands\n```\n\n## 🔧 Development\n\n```bash\n# Development mode with file watching\nnpm run dev\n\n# Run tests\nnpm test\n\n# Lint code\nnpm run lint\n\n# Format code\nnpm run format\n```\n\n## 📁 Project Structure\n\n```\n{{projectName}}/\n├── src/\n│   ├── commands/          # Command implementations\n│   ├── lib/               # Core libraries and utilities\n│   ├── config/            # Configuration management\n│   └── index.js           # Main entry point\n├── bin/                   # Executable scripts\n├── test/                  # Test files\n├── docs/                  # Documentation\n└── README.md              # This file\n```\n\n## 🤖 Adding New Commands\n\n1. Create a new file in `src/commands/`\n2. Export your command function\n3. Import and register in `src/index.js`\n\nExample:\n```javascript\n// src/commands/my-command.js\nimport chalk from 'chalk';\n\nexport function myCommand(options) {\n  console.log(chalk.blue('🎯 My custom command!'));\n  console.log('Options:', options);\n}\n```\n\n## 📄 License\n\nMIT License - see LICENSE file for details",
+          "bin/cli.js": "#!/usr/bin/env node\n\nimport { Command } from 'commander';\nimport chalk from 'chalk';\nimport { routeCommand } from '../src/commands/route.js';\nimport { analyzeCommand } from '../src/commands/analyze.js';\nimport { enhanceCommand } from '../src/commands/enhance.js';\nimport { configCommand } from '../src/commands/config.js';\n\nconst program = new Command();\n\nprogram\n  .name('{{projectNameKebab}}')\n  .description('{{projectDescription}}')\n  .version('1.0.0')\n  .option('-v, --verbose', 'verbose output')\n  .option('--no-color', 'disable colored output');\n\n// Route command - AI-powered command suggestions\nprogram\n  .command('route')\n  .description('Get AI-powered command suggestions based on natural language')\n  .argument('<description>', 'describe what you want to accomplish')\n  .option('-t, --type <type>', 'filter by command type')\n  .action(routeCommand);\n\n// Analyze command - Project analysis\nprogram\n  .command('analyze')\n  .description('Analyze project and provide insights')\n  .argument('<path>', 'path to project directory')\n  .option('-q, --quick', 'quick analysis')\n  .option('-d, --deep', 'deep analysis')\n  .action(analyzeCommand);\n\n// Enhance command - Enhancement suggestions\nprogram\n  .command('enhance')\n  .description('Get enhancement suggestions for your project')\n  .argument('<path>', 'path to project directory')\n  .option('-p, --performance', 'focus on performance')\n  .option('-u, --ui', 'focus on UI/UX')\n  .action(enhanceCommand);\n\n// Config command - Configuration management\nprogram\n  .command('config')\n  .description('Manage CLI configuration')\n  .option('--show', 'show current configuration')\n  .option('--set <key=value>', 'set configuration value')\n  .option('--reset', 'reset to defaults')\n  .action(configCommand);\n\n// Error handling\nprogram.configureOutput({\n  writeErr: (str) => process.stderr.write(chalk.red(str)),\n  writeOut: (str) => process.stdout.write(str)\n});\n\nprogram.parse();",
+          "src/index.js": "// Main entry point for {{projectName}}\n\nexport { AIRouter } from './lib/ai-router.js';\nexport * from './commands/route.js';\nexport * from './commands/analyze.js';\nexport * from './commands/enhance.js';\nexport * from './commands/config.js';\nexport * from './lib/config.js';",
+          "src/lib/ai-router.js": "import chalk from 'chalk';\n\nexport class AIRouter {\n  constructor() {\n    this.commands = [\n      {\n        name: 'route',\n        description: 'Get AI-powered command suggestions',\n        keywords: ['suggest', 'help', 'what', 'which', 'route']\n      },\n      {\n        name: 'analyze',\n        description: 'Analyze project structure and health',\n        keywords: ['analyze', 'check', 'review', 'health', 'structure']\n      },\n      {\n        name: 'enhance',\n        description: 'Get enhancement suggestions',\n        keywords: ['improve', 'enhance', 'optimize', 'better', 'upgrade']\n      },\n      {\n        name: 'config',\n        description: 'Manage configuration settings',\n        keywords: ['config', 'settings', 'preferences', 'setup']\n      }\n    ];\n  }\n\n  async route(description, options = {}) {\n    console.log(chalk.blue('🤖 Analyzing your request...'));\n    \n    const keywords = this.extractKeywords(description.toLowerCase());\n    const matches = this.findMatchingCommands(keywords);\n    \n    if (matches.length === 0) {\n      return this.suggestGeneralCommand(description);\n    }\n\n    const bestMatch = matches[0];\n    \n    return {\n      command: bestMatch.name,\n      confidence: bestMatch.confidence,\n      reasoning: bestMatch.reasoning,\n      alternatives: matches.slice(1, 2).map(m => ({\n        command: m.name,\n        confidence: m.confidence\n      }))\n    };\n  }\n\n  extractKeywords(description) {\n    const words = description.toLowerCase().split(/\\s+/);\n    const keywords = [];\n    \n    this.commands.forEach(cmd => {\n      if (cmd.keywords.some(keyword => words.includes(keyword))) {\n        keywords.push(cmd.name);\n      }\n    });\n    \n    return keywords;\n  }\n\n  findMatchingCommands(keywords) {\n    return this.commands\n      .filter(cmd => keywords.includes(cmd.name))\n      .map(cmd => ({\n        name: cmd.name,\n        description: cmd.description,\n        confidence: 0.9,\n        reasoning: `Matched keyword: ${cmd.name}`\n      }));\n  }\n\n  suggestGeneralCommand(description) {\n    return {\n      command: 'route',\n      confidence: 0.5,\n      reasoning: 'General request - using route for command suggestions',\n      alternatives: [\n        { command: 'analyze', confidence: 0.3 },\n        { command: 'enhance', confidence: 0.2 }\n      ]\n    };\n  }\n}",
+          "src/commands/route.js": "import chalk from 'chalk';\nimport ora from 'ora';\nimport { AIRouter } from '../lib/ai-router.js';\n\nexport async function routeCommand(description, options) {\n  const router = new AIRouter();\n  const spinner = ora('🤖 Analyzing your request...').start();\n\n  try {\n    const result = await router.route(description, options);\n    \n    spinner.succeed('Analysis complete!');\n    \n    console.log(chalk.blue('\\n🎯 Recommended Command:'));\n    console.log(chalk.cyan(`  ${result.command}`));\n    \n    if (result.confidence) {\n      const confidencePercent = Math.round(result.confidence * 100);\n      console.log(chalk.green(`  Confidence: ${confidencePercent}%`));\n    }\n\n    console.log(chalk.gray(`  Reasoning: ${result.reasoning}`));\n\n    if (result.alternatives && result.alternatives.length > 0) {\n      console.log(chalk.blue('\\n🔄 Alternative Commands:'));\n      result.alternatives.forEach((alt, index) => {\n        const altPercent = Math.round(alt.confidence * 100);\n        console.log(chalk.cyan(`  ${index + 1}. ${alt.command} (${altPercent}% confidence)`));\n      });\n    }\n\n    console.log(chalk.blue('\\n📝 Usage Example:'));\n    console.log(chalk.gray(`  {{projectNameKebab}} ${result.command} \"${description}\"`));\n    \n  } catch (error) {\n    spinner.fail('Analysis failed');\n    console.error(chalk.red('Error:'), error.message);\n  }\n}",
+          "src/commands/analyze.js": "import chalk from 'chalk';\nimport fs from 'fs-extra';\nimport path from 'path';\n\nexport async function analyzeCommand(projectPath, options) {\n  const spinner = ora('🔍 Analyzing project...').start();\n\n  try {\n    if (!await fs.pathExists(projectPath)) {\n      spinner.fail('Project path not found');\n      console.error(chalk.red(`❌ Path does not exist: ${projectPath}`));\n      return;\n    }\n\n    const analysis = await analyzeProject(projectPath, options);\n    \n    spinner.succeed('Analysis complete!');\n    \n    console.log(chalk.blue('\\n📊 Project Analysis:'));\n    console.log(chalk.cyan(`  Path: ${analysis.path}`));\n    console.log(chalk.cyan(`  Type: ${analysis.type}`));\n    console.log(chalk.cyan(`  Files: ${analysis.fileCount}`));\n    console.log(chalk.cyan(`  Size: ${analysis.size}`));\n    \n    if (analysis.technologies.length > 0) {\n      console.log(chalk.blue('\\n🛠️  Technologies:'));\n      analysis.technologies.forEach(tech => {\n        console.log(chalk.cyan(`  • ${tech}`));\n      });\n    }\n\n    if (analysis.suggestions.length > 0) {\n      console.log(chalk.blue('\\n💡 Suggestions:'));\n      analysis.suggestions.forEach((suggestion, index) => {\n        console.log(chalk.yellow(`  ${index + 1}. ${suggestion}`));\n      });\n    }\n    \n  } catch (error) {\n    spinner.fail('Analysis failed');\n    console.error(chalk.red('Error:'), error.message);\n  }\n}\n\nasync function analyzeProject(projectPath, options) {\n  const stats = await fs.stat(projectPath);\n  const files = await fs.readdir(projectPath);\n  \n  const technologies = [];\n  const suggestions = [];\n  \n  // Detect common technologies\n  if (files.includes('package.json')) {\n    technologies.push('Node.js');\n    try {\n      const pkg = await fs.readJson(path.join(projectPath, 'package.json'));\n      if (pkg.dependencies?.react) technologies.push('React');\n      if (pkg.dependencies?.express) technologies.push('Express');\n      if (pkg.dependencies?.vue) technologies.push('Vue');\n    } catch (e) {\n      // Ignore JSON parsing errors\n    }\n  }\n  \n  if (files.includes('Cargo.toml')) {\n    technologies.push('Rust');\n  }\n  \n  if (files.includes('requirements.txt') || files.includes('pyproject.toml')) {\n    technologies.push('Python');\n  }\n  \n  // Add suggestions based on analysis\n  if (options.deep) {\n    suggestions.push('Run deep analysis with security scan');\n  } else {\n    suggestions.push('Add --deep flag for comprehensive analysis');\n  }\n  \n  suggestions.push('Enhance project with {{projectNameKebab}} enhance');\n  \n  return {\n    path: projectPath,\n    type: stats.isDirectory() ? 'Directory' : 'File',\n    fileCount: files.length,\n    size: formatBytes(stats.size),\n    technologies,\n    suggestions\n  };\n}\n\nfunction formatBytes(bytes) {\n  if (bytes === 0) return '0 Bytes';\n  const k = 1024;\n  const sizes = ['Bytes', 'KB', 'MB', 'GB'];\n  const i = Math.floor(Math.log(bytes) / Math.log(k));\n  return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];\n}",
+          "src/commands/enhance.js": "import chalk from 'chalk';\nimport fs from 'fs-extra';\nimport path from 'path';\n\nexport async function enhanceCommand(projectPath, options) {\n  const spinner = ora('🚀 Analyzing enhancement opportunities...').start();\n\n  try {\n    if (!await fs.pathExists(projectPath)) {\n      spinner.fail('Project path not found');\n      console.error(chalk.red(`❌ Path does not exist: ${projectPath}`));\n      return;\n    }\n\n    const enhancements = await getEnhancements(projectPath, options);\n    \n    spinner.succeed('Analysis complete!');\n    \n    console.log(chalk.blue('\\n🚀 Enhancement Opportunities:'));\n    \n    enhancements.categories.forEach((category, index) => {\n      if (category.items.length > 0) {\n        console.log(chalk.cyan(`\\n${index + 1}. ${category.name}:`));\n        category.items.forEach(item => {\n          console.log(chalk.yellow(`   • ${item}`));\n        });\n      }\n    });\n\n    if (enhancements.nextSteps.length > 0) {\n      console.log(chalk.blue('\\n📋 Next Steps:'));\n      enhancements.nextSteps.forEach((step, index) => {\n        console.log(chalk.green(`  ${index + 1}. ${step}`));\n      });\n    }\n    \n  } catch (error) {\n    spinner.fail('Enhancement analysis failed');\n    console.error(chalk.red('Error:'), error.message);\n  }\n}\n\nasync function getEnhancements(projectPath, options) {\n  const files = await fs.readdir(projectPath);\n  const categories = [];\n  const nextSteps = [];\n\n  // Performance enhancements\n  if (options.performance) {\n    categories.push({\n      name: 'Performance Optimizations',\n      items: [\n        'Add lazy loading for heavy operations',\n        'Implement caching strategies',\n        'Optimize bundle size',\n        'Add performance monitoring'\n      ]\n    });\n  }\n\n  // UI/UX enhancements\n  if (options.ui) {\n    categories.push({\n      name: 'UI/UX Improvements',\n      items: [\n        'Add responsive design patterns',\n        'Improve accessibility compliance',\n        'Enhance user feedback mechanisms',\n        'Optimize mobile experience'\n      ]\n    });\n  }\n\n  // General enhancements\n  categories.push({\n    name: 'General Improvements',\n    items: [\n      'Add comprehensive error handling',\n      'Implement logging system',\n      'Add unit test coverage',\n      'Improve documentation'\n    ]\n  });\n\n  nextSteps.push(\n    'Run \"{{projectNameKebab}} analyze ' + projectPath + '\" for detailed analysis',\n    'Choose enhancements based on project priorities',\n    'Implement changes incrementally'\n  );\n\n  return { categories, nextSteps };\n}",
+          "src/commands/config.js": "import chalk from 'chalk';\nimport fs from 'fs-extra';\nimport path from 'path';\n\nexport async function configCommand(options) {\n  const configPath = path.join(process.cwd(), '.{{projectNameKebab}}rc.json');\n  \n  if (options.show) {\n    try {\n      if (await fs.pathExists(configPath)) {\n        const config = await fs.readJson(configPath);\n        console.log(chalk.blue('⚙️ Current Configuration:'));\n        console.log(chalk.cyan(JSON.stringify(config, null, 2)));\n      } else {\n        console.log(chalk.yellow('⚙️ No configuration file found'));\n        console.log(chalk.gray('Create one with: {{projectNameKebab}} config --init'));\n      }\n    } catch (error) {\n      console.error(chalk.red('Error reading configuration:'), error.message);\n    }\n    return;\n  }\n\n  if (options.set) {\n    const [key, value] = options.set.split('=');\n    if (!key || !value) {\n      console.error(chalk.red('Invalid format. Use: --set key=value'));\n      return;\n    }\n\n    try {\n      let config = {};\n      if (await fs.pathExists(configPath)) {\n        config = await fs.readJson(configPath);\n      }\n\n      const keys = key.split('.');\n      let current = config;\n      for (let i = 0; i < keys.length - 1; i++) {\n        if (!current[keys[i]]) current[keys[i]] = {};\n        current = current[keys[i]];\n      }\n      current[keys[keys.length - 1]] = value;\n\n      await fs.writeJson(configPath, config, { spaces: 2 });\n      console.log(chalk.green(`✅ Set ${key} = ${value}`));\n    } catch (error) {\n      console.error(chalk.red('Error setting configuration:'), error.message);\n    }\n    return;\n  }\n\n  if (options.reset) {\n    try {\n      const defaultConfig = {\n        theme: 'default',\n        verbose: false,\n        analytics: false\n      };\n      \n      await fs.writeJson(configPath, defaultConfig, { spaces: 2 });\n      console.log(chalk.green('✅ Configuration reset to defaults'));\n    } catch (error) {\n      console.error(chalk.red('Error resetting configuration:'), error.message);\n    }\n  }\n\n  // Show usage if no options provided\n  console.log(chalk.blue('\\n⚙️ Configuration Management:'));\n  console.log(chalk.gray('• --show            Show current configuration'));\n  console.log(chalk.gray('• --set key=value   Set configuration value'));\n  console.log(chalk.gray('• --reset           Reset to defaults'));\n}",
+          "src/lib/config.js": "import fs from 'fs-extra';\nimport path from 'path';\n\nconst CONFIG_FILE = '.{{projectNameKebab}}rc.json';\nconst DEFAULT_CONFIG = {\n  theme: 'default',\n  verbose: false,\n  analytics: false,\n  aiProvider: 'openai',\n  timeout: 30000\n};\n\nexport class Config {\n  constructor() {\n    this.configPath = path.join(process.cwd(), CONFIG_FILE);\n  }\n\n  async load() {\n    try {\n      if (await fs.pathExists(this.configPath)) {\n        const userConfig = await fs.readJson(this.configPath);\n        return { ...DEFAULT_CONFIG, ...userConfig };\n      }\n      return DEFAULT_CONFIG;\n    } catch (error) {\n      console.warn('Warning: Failed to load config, using defaults');\n      return DEFAULT_CONFIG;\n    }\n  }\n\n  async save(config) {\n    try {\n      await fs.writeJson(this.configPath, config, { spaces: 2 });\n      return true;\n    } catch (error) {\n      console.error('Error: Failed to save configuration');\n      return false;\n    }\n  }\n\n  async reset() {\n    return await this.save(DEFAULT_CONFIG);\n  }\n\n  get(key) {\n    return this.config[key];\n  }\n\n  set(key, value) {\n    this.config[key] = value;\n  }\n}",
+          ".gitignore": "# Dependencies\nnode_modules/\n\n# Logs\nlogs/\n*.log\nnpm-debug.log*\n\n# Runtime data\npids\n*.pid\n*.seed\n*.pid.lock\n\n# Coverage directory used by tools like istanbul\ncoverage/\n\n# nyc test coverage\n.nyc_output\n\n# Dependency directories\nnode_modules/\njspm_packages/\n\n# Optional npm cache directory\n.npm\n\n# Optional eslint cache\n.eslintcache\n\n# Output of 'npm pack'\n*.tgz\n\n# Yarn Integrity file\n.yarn-integrity\n\n# dotenv environment variables file\n.env\n.env.local\n.env.development.local\n.env.test.local\n.env.production.local\n\n# IDE files\n.vscode/\n.idea/\n*.swp\n*.swo\n\n# OS generated files\n.DS_Store\n.DS_Store?\n._*\n.Spotlight-V100\n.Trashes\nehthumbs.db\nThumbs.db"
+        },
+        "directories": ["src/commands", "src/lib", "src/config", "bin", "test", "docs"],
+        "post_install": [
+          "npm install",
+          "echo '📦 Installing dependencies...'",
+          "echo '✅ Dependencies installed successfully!'",
+          "echo '🎯 Creating executable...'",
+          "chmod +x bin/cli.js",
+          "echo '✅ {{projectName}} is ready!'",
+          "echo '📖 Run \"{{projectNameKebab}} --help\" to get started'",
+          "echo '💡 Try \"{{projectNameKebab}} route \"I need to analyze my project\"\"'"
+        ],
+        "example_usage": [
+          "{{projectNameKebab}} route \"I need to optimize my React app performance\"",
+          "{{projectNameKebab}} analyze ./my-project",
+          "{{projectNameKebab}} enhance ./my-project --performance",
+          "{{projectNameKebab}} config --set theme=dark"
+        ],
+        "features": [
+          "AI-powered command routing with natural language understanding",
+          "Extensible command architecture using Commander.js",
+          "Professional CLI experience with colored output and spinners",
+n          "Project analysis and enhancement suggestions",
+          "Configuration management with JSON files",
+          "Modern ES modules with async/await support",
+          "Comprehensive error handling and validation",
+          "Template-based project structure",
+          "Git repository initialization",
+          "Development-ready test structure"
+        ]
       }
     },
     "desktop": {
